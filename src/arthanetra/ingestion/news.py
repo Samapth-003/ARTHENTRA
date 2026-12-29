@@ -42,7 +42,8 @@ SKIP = {"BSE", "SAIL", "TRENT", "ITC"}
 _NOISE = re.compile(
     r"(?i)\b(shares?|stocks?|target price|price target|buy|sell|hold|sensex|nifty|multibagger|dividend stocks?|rally|"
     r"rallies|spikes?|jumps?|surges?|tumbles?|"
-    r"trade spotlight|how should you trade|brokerages?|jefferies|goldman|upgrades?|downgrades?|intraday|options?|futures|52[- ]week|horoscope|"
+    r"trade spotlight|how should you trade|brokerages?|jefferies|goldman|"
+    r"upgrades?|downgrades?|intraday|options?|futures|52[- ]week|horoscope|"
     r"arrest(ed)?|murder|suicide|rape|cricket|ipl|coupons?|discount codes?|recharge plans?|live updates)\b"
 )
 TOPICS = {
