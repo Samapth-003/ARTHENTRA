@@ -28,6 +28,7 @@ edition leaves out `data/private`, see the [README](../README.md).
 | Listed companies page with search, sector and board filters | Tests and browser |
 | SQLite and PostgreSQL 16 | The same figures from both |
 | Clean install on Linux | Run from the source ZIP |
+| Windows, with Python 3.11 and 3.13 | All tests and the installing part of `run.ps1` run on GitHub's Windows computers |
 | Pages stay on the last full quarter while the first companies report a new one | Tests with an invented December 2026 figure |
 | A newer version updates an existing database and keeps corrections | Tests |
 | Busy ports, a failed refresh round and a console without the rupee sign do not stop it without an explanation | Tests |
@@ -49,7 +50,6 @@ edition leaves out `data/private`, see the [README](../README.md).
 | Developments | 12 hand-checked events. There is no automatic news feed |
 | Meaning-based search | A local method works and was measured. MiniLM with FAISS is written but has not been run |
 | Local chat model | The checks around it are tested with a stand-in. No real model was run |
-| Windows | `run.ps1` and the CI job are written but have not been run |
 | Docker | The files are written but the image has not been built |
 | Year-to-year revenue | One pair of quarters only: July to September 2025 and 2026. The 2025 figure is worked out from the 2026 figure and the growth rate in the same source, so it can differ slightly from the filing. Publishers also count revenue differently: UltraTech is 1.2% below its published 2025 figure. Net profit has no earlier year |
 | Unusual changes | 41 companies with a fall of more than 50% or a rise of more than 100% are marked and left out of sector totals. Some are real, some follow a demerger, as with India Glycols |
