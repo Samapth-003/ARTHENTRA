@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from datetime import date, datetime, timedelta
 from urllib.parse import quote, urlsplit
 
@@ -23,6 +24,7 @@ SOURCE_ID = "gdelt-news"
 API = "https://api.gdeltproject.org/api/v2/doc/doc"
 COLUMNS = ["symbol", "title", "site", "url", "published_on"]
 KEEP_DAYS, PER_COMPANY, GROUP, PAUSE = 90, 6, 7, 8.0
+BUDGET = 720  # seconds; a busy index must not hold up the figures that were collected before it
 # The everyday name, where the registered one is not what headlines use.
 SHORT = {
     "ADANIPORTS": "Adani Ports", "APOLLOHOSP": "Apollo Hospitals", "AUBANK": "AU Small Finance Bank",
@@ -88,13 +90,20 @@ def fetch(fetcher: Fetcher, companies: list[dict[str, str]], days: int = 7) -> t
     """Search in small groups. The index allows one request every five seconds and is often busy."""
     names = {c["symbol"]: search_name(c["symbol"], c["company_name"]) for c in companies if c["symbol"] not in SKIP}
     symbols, rows, problems = sorted(names), [], []
-    for start in range(0, len(symbols), GROUP):
+    starts = list(range(0, len(symbols), GROUP))
+    # Each day begins with another group, so that a short search does not always miss the same companies.
+    first = date.today().toordinal() % max(len(starts), 1)
+    end = time.monotonic() + BUDGET
+    for start in starts[first:] + starts[:first]:
+        if time.monotonic() > end:
+            problems.append("the time for headlines ran out")
+            break
         group = {s: names[s] for s in symbols[start : start + GROUP]}
         query = "(" + " OR ".join(f'"{n}"' for n in group.values()) + ") sourcecountry:IN sourcelang:english"
         url = f"{API}?query={quote(query)}&mode=artlist&format=json&maxrecords=200&timespan={days}d&sort=datedesc"
         fetcher.sleep(PAUSE)
         try:
-            rows += read(fetcher.get(url, attempts=5).text, group)
+            rows += read(fetcher.get(url, attempts=3).text, group)
         except (FetchError, json.JSONDecodeError) as exc:
             problems.append(f"{', '.join(group)}: {str(exc)[-120:]}")
     if problems and not rows:

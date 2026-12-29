@@ -139,7 +139,9 @@ def collect_filings(folder: Path, fetcher: Fetcher, today: date) -> int:
 
 def collect_news(folder: Path, fetcher: Fetcher, today: date) -> int:
     old = _read(folder / "news.csv")
-    rows, _ = news.fetch(fetcher, _read(folder / "filings/companies.csv"), days=4)
+    rows, problems = news.fetch(fetcher, _read(folder / "filings/companies.csv"), days=4)
+    if problems:
+        print(f"Headlines: {len(problems)} searches failed, for example {problems[0]}")
     kept = news.merge(old, rows, today)
     if kept:
         _write(folder / "news.csv", kept)

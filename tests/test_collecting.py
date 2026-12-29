@@ -8,6 +8,7 @@ from decimal import Decimal
 import pytest
 
 from arthanetra.ingestion import collect, news, trai_finance
+from arthanetra.ingestion.fetch import FetchError
 from arthanetra.settings import ROOT
 
 
@@ -84,3 +85,24 @@ def test_a_shorter_list_never_replaces_the_copy_on_file(tmp_path):
 
     with pytest.raises(ValueError, match="shorter"):
         collect.collect_filings(folder, Short(), date(2026, 12, 29))
+
+
+def test_a_busy_news_index_does_not_hold_up_the_rest(monkeypatch):
+    calls = []
+
+    class Busy:
+        def sleep(self, seconds):
+            pass
+
+        def get(self, url, attempts):
+            calls.append(url)
+            return type("F", (), {"text": json.dumps({"articles": []})})
+
+    companies = [{"symbol": f"S{i}", "company_name": f"Company {i}"} for i in range(40)]
+    monkeypatch.setattr(news, "BUDGET", -1)
+    with pytest.raises(FetchError, match="ran out"):
+        news.fetch(Busy(), companies)
+    assert calls == []
+    monkeypatch.setattr(news, "BUDGET", 60)
+    news.fetch(Busy(), companies)
+    assert len(calls) == 6
