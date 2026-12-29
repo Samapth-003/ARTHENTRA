@@ -1,0 +1,4 @@
+code,name,level,parent_code,scheme,version,profile,coverage_note
+realty.developers,Developers,peer_group,IN020501,research,research v1,real_estate_developers,Listed developers that publish bookings. Most Indian developers are unlisted and are not covered.
+realty.reits,REITs,peer_group,IN020501,research,research v1,reits,Partial list. REITs own rented property and are not developers.
+realty.platforms,Rental and property platforms,peer_group,IN020501,research,research v1,generic,No members imported yet.

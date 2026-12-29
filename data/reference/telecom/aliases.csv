@@ -1,0 +1,27 @@
+entity_id,text,context,kind
+reliance-jio,Jio,,alias
+reliance-jio,RJIL,,alias
+reliance-jio,Reliance Jio,,source_label
+reliance-jio,Geo,telecom,misspelling
+reliance-jio,Jeo,telecom,misspelling
+bharti-airtel,Airtel,,alias
+bharti-airtel,Bharti,telecom,alias
+bharti-airtel,Bharti Airtel Ltd,,alias
+vodafone-idea,Vi,telecom,alias
+vodafone-idea,VIL,telecom,alias
+vodafone-idea,Voda Idea,,alias
+bsnl,BSNL,,source_label
+bsnl,BSENL,telecom,misspelling
+bsnl,Bharat Sanchar Nigam Ltd,,alias
+mtnl,MTNL,,source_label
+reliance-communications,RCom,,alias
+reliance-communications,Reliance Com.,,alias
+reliance-communications,Reliance,telecom,alias
+jio-platforms,Reliance,telecom,alias
+jio-platforms,JPL,telecom,alias
+bsnl-vnos,BSNL VNOs,,source_label
+all-operators,Total,telecom,source_label
+vodafone-india,Vodafone,telecom,legacy
+idea-cellular,Idea,telecom,legacy
+reliance-industries,RIL,,alias
+act-fibernet,ACT,telecom,alias

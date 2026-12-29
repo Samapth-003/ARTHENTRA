@@ -1,0 +1,11 @@
+entity_id,text,context,kind
+state-bank-of-india,SBI,,alias
+bank-of-baroda,BoB,banking,alias
+punjab-national-bank,PNB,,alias
+union-bank-of-india,UBI,banking,alias
+bank-of-india,BoI,banking,alias
+indian-overseas-bank,IOB,,alias
+bank-of-maharashtra,BoM,banking,alias
+uco-bank,UCO,banking,alias
+punjab-and-sind-bank,P&SB,banking,alias
+dhanalakshmi-bank,Dhanlaxmi Bank,,alias

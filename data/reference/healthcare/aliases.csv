@@ -1,0 +1,8 @@
+entity_id,text,context,kind
+apollo-hospitals,Apollo,healthcare,alias
+kims,KIMS,,alias
+medanta,Medanta,,alias
+narayana-hrudayalaya,Narayana Health,,alias
+agilus,SRL Diagnostics,,legacy
+medanta,Global Health,,alias
+dr-lal-pathlabs,Dr. Lal Path Labs,,alias

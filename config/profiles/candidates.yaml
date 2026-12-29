@@ -1,0 +1,491 @@
+# Starting profiles for the remaining industries. They hold definitions, not data: a metric appears
+# in the application only after observations for it are imported.
+profiles:
+  nbfc:
+    name: NBFCs and small finance banks
+    nodes:
+    - IN050101
+    headline: aum
+    metrics:
+      aum:
+        label: Assets under management
+        unit: inr_crore
+        frequency: quarterly
+        direction: higher
+        min_base: 100
+      credit_cost:
+        label: Credit cost
+        unit: percent
+        frequency: quarterly
+        direction: lower
+        is_ratio: true
+      gross_npa:
+        label: Gross stage 3 or NPA ratio
+        unit: percent
+        frequency: quarterly
+        direction: lower
+        is_ratio: true
+    forecast:
+      metric: aum
+      frequency: quarterly
+      horizons:
+      - 1
+      - 4
+      min_history: 20
+      season: 4
+  insurance:
+    name: Insurance
+    nodes:
+    - IN050104
+    headline: premium
+    scope_note: Life and general insurers write different kinds of premium. Compare within one kind.
+    metrics:
+      premium:
+        label: Premium of the same kind
+        unit: inr_crore
+        frequency: quarterly
+        direction: higher
+        min_base: 100
+      persistency:
+        label: 13-month persistency
+        unit: percent
+        frequency: quarterly
+        direction: higher
+        is_ratio: true
+    forecast:
+      metric: premium
+      frequency: quarterly
+      horizons:
+      - 1
+      - 4
+      min_history: 20
+      season: 4
+  capital_markets:
+    name: Asset managers and intermediaries
+    nodes:
+    - IN050103
+    - IN050105
+    headline: aum
+    metrics:
+      aum:
+        label: Assets under management
+        unit: inr_crore
+        frequency: quarterly
+        direction: higher
+        min_base: 100
+    forecast:
+      metric: aum
+      frequency: quarterly
+      horizons:
+      - 1
+      - 4
+      min_history: 20
+      season: 4
+  food_other:
+    name: Agriculture, beverages and other food
+    nodes:
+    - IN040101
+    - IN040102
+    headline: sales_volume
+    metrics:
+      sales_volume:
+        label: Sales volume of one product
+        unit: tonnes
+        frequency: quarterly
+        direction: higher
+        min_base: 1000
+      revenue:
+        label: Reported sales
+        unit: inr_crore
+        frequency: quarterly
+        direction: higher
+        min_base: 100
+    forecast:
+      metric: sales_volume
+      frequency: quarterly
+      horizons:
+      - 1
+      - 4
+      min_history: 20
+      season: 4
+  logistics:
+    name: Logistics, shipping, rail and aviation
+    nodes:
+    - IN090102
+    headline: freight_tonnes
+    scope_note: Compare within one mode of transport.
+    metrics:
+      freight_tonnes:
+        label: Freight carried
+        unit: tonnes
+        frequency: monthly
+        direction: higher
+        min_base: 1000
+      passengers:
+        label: Passengers carried
+        unit: count
+        frequency: monthly
+        direction: higher
+        min_base: 1000
+      load_factor:
+        label: Passenger load factor
+        unit: percent
+        frequency: monthly
+        direction: higher
+        is_ratio: true
+    forecast:
+      metric: freight_tonnes
+      frequency: monthly
+      horizons:
+      - 1
+      - 3
+      min_history: 36
+      season: 12
+  transport_infra:
+    name: Transport infrastructure
+    nodes:
+    - IN090103
+    headline: traffic
+    metrics:
+      traffic:
+        label: Traffic handled (same unit)
+        unit: count
+        frequency: monthly
+        direction: higher
+        min_base: 1000
+    forecast:
+      metric: traffic
+      frequency: monthly
+      horizons:
+      - 1
+      - 3
+      min_history: 36
+      season: 12
+  it_services:
+    name: IT, software and business services
+    nodes:
+    - IN0801
+    - IN080101
+    - IN080102
+    - IN080103
+    - IN090104
+    headline: cc_growth
+    metrics:
+      cc_growth:
+        label: Constant-currency growth
+        unit: percent
+        frequency: quarterly
+        direction: higher
+        is_growth: true
+        is_ratio: true
+      revenue:
+        label: Reported revenue
+        unit: inr_crore
+        frequency: quarterly
+        direction: higher
+        min_base: 100
+      attrition:
+        label: Attrition over 12 months
+        unit: percent
+        frequency: quarterly
+        direction: lower
+        is_ratio: true
+      operating_margin:
+        label: Operating margin
+        unit: percent
+        frequency: quarterly
+        direction: higher
+        is_ratio: true
+    forecast:
+      metric: revenue
+      frequency: quarterly
+      horizons:
+      - 1
+      - 4
+      min_history: 20
+      season: 4
+  autos:
+    name: Vehicles
+    nodes:
+    - IN020101
+    - IN070202
+    headline: dispatches
+    scope_note: Compare one vehicle class at a time. Wholesale dispatches and retail registrations are different
+      measures.
+    metrics:
+      dispatches:
+        label: Wholesale dispatches
+        unit: count
+        frequency: monthly
+        direction: higher
+        min_base: 1000
+      registrations:
+        label: Retail registrations
+        unit: count
+        frequency: monthly
+        direction: higher
+        min_base: 1000
+    forecast:
+      metric: dispatches
+      frequency: monthly
+      horizons:
+      - 1
+      - 3
+      min_history: 36
+      season: 12
+  auto_components:
+    name: Vehicle components
+    nodes:
+    - IN020102
+    headline: revenue
+    metrics:
+      revenue:
+        label: Reported revenue
+        unit: inr_crore
+        frequency: quarterly
+        direction: higher
+        min_base: 100
+    forecast:
+      metric: revenue
+      frequency: quarterly
+      horizons:
+      - 1
+      - 4
+      min_history: 20
+      season: 4
+  oil_gas:
+    name: Oil, gas and fuels
+    nodes:
+    - IN0301
+    - IN030101
+    - IN030102
+    - IN030103
+    - IN030104
+    headline: production
+    scope_note: Exploration, refining and fuel retailing are separate groups.
+    metrics:
+      production:
+        label: Production or throughput
+        unit: tonnes
+        frequency: monthly
+        direction: higher
+        min_base: 1000
+      utilisation:
+        label: Refinery utilisation
+        unit: percent
+        frequency: monthly
+        direction: higher
+        is_ratio: true
+    forecast:
+      metric: production
+      frequency: monthly
+      horizons:
+      - 1
+      - 3
+      min_history: 36
+      season: 12
+  power:
+    name: Power and utilities
+    nodes:
+    - IN1101
+    - IN110101
+    - IN1102
+    - IN110201
+    headline: generation_mu
+    metrics:
+      generation_mu:
+        label: Generation (million units)
+        unit: count
+        frequency: monthly
+        direction: higher
+        min_base: 10
+      plf:
+        label: Plant load factor
+        unit: percent
+        frequency: monthly
+        direction: higher
+        is_ratio: true
+      commissioned_mw:
+        label: Commissioned capacity (MW)
+        unit: count
+        frequency: quarterly
+        direction: neutral
+    forecast:
+      metric: generation_mu
+      frequency: monthly
+      horizons:
+      - 1
+      - 3
+      min_history: 36
+      season: 12
+  metals_materials:
+    name: Metals, mining, chemicals and construction materials
+    nodes:
+    - IN0101
+    - IN010101
+    - IN010102
+    - IN0102
+    - IN010203
+    - IN010204
+    - IN0103
+    - IN010301
+    - IN010302
+    - IN010303
+    - IN010304
+    - IN010305
+    - IN0104
+    - IN010401
+    headline: production
+    metrics:
+      production:
+        label: Production of one commodity
+        unit: tonnes
+        frequency: quarterly
+        direction: higher
+        min_base: 1000
+      utilisation:
+        label: Capacity utilisation
+        unit: percent
+        frequency: quarterly
+        direction: higher
+        is_ratio: true
+      realisation:
+        label: Realisation per tonne
+        unit: inr
+        frequency: quarterly
+        direction: neutral
+    forecast:
+      metric: production
+      frequency: quarterly
+      horizons:
+      - 1
+      - 4
+      min_history: 20
+      season: 4
+  engineering:
+    name: Engineering, infrastructure, capital goods and defence
+    nodes:
+    - IN0701
+    - IN070101
+    - IN0702
+    - IN070201
+    - IN070203
+    - IN070204
+    - IN070205
+    - IN090101
+    headline: order_backlog
+    metrics:
+      order_backlog:
+        label: Order backlog
+        unit: inr_crore
+        frequency: quarterly
+        direction: higher
+        min_base: 100
+      orders:
+        label: Orders received
+        unit: inr_crore
+        frequency: quarterly
+        direction: higher
+        min_base: 100
+      revenue:
+        label: Revenue executed
+        unit: inr_crore
+        frequency: quarterly
+        direction: higher
+        min_base: 100
+    forecast:
+      metric: revenue
+      frequency: quarterly
+      horizons:
+      - 1
+      - 4
+      min_history: 20
+      season: 4
+  consumer:
+    name: Consumer goods, electronics, retail and textiles
+    nodes:
+    - IN0202
+    - IN020201
+    - IN0203
+    - IN020301
+    - IN020603
+    - IN040103
+    - IN040105
+    - IN040106
+    - IN040107
+    headline: revenue
+    scope_note: Gross merchandise value is not revenue and is never mixed with it.
+    metrics:
+      revenue:
+        label: Reported sales
+        unit: inr_crore
+        frequency: quarterly
+        direction: higher
+        min_base: 100
+      revenue_yoy:
+        label: Sales growth over a year
+        unit: percent
+        frequency: quarterly
+        direction: higher
+        is_growth: true
+        is_ratio: true
+      same_store_growth:
+        label: Same-store sales growth
+        unit: percent
+        frequency: quarterly
+        direction: higher
+        is_growth: true
+        is_ratio: true
+      stores:
+        label: Stores
+        unit: count
+        frequency: quarterly
+        direction: neutral
+    forecast:
+      metric: revenue
+      frequency: quarterly
+      horizons:
+      - 1
+      - 4
+      min_history: 20
+      season: 4
+  services:
+    name: Hotels, media, education and other services
+    nodes:
+    - IN0204
+    - IN020401
+    - IN020402
+    - IN020403
+    - IN0206
+    - IN020601
+    - IN020602
+    - IN0901
+    - IN090105
+    headline: revenue
+    metrics:
+      revenue:
+        label: Reported revenue
+        unit: inr_crore
+        frequency: quarterly
+        direction: higher
+        min_base: 100
+      occupancy:
+        label: Room occupancy
+        unit: percent
+        frequency: quarterly
+        direction: higher
+        is_ratio: true
+      subscribers:
+        label: Paying subscribers
+        unit: count
+        frequency: quarterly
+        direction: higher
+        min_base: 1000
+    forecast:
+      metric: revenue
+      frequency: quarterly
+      horizons:
+      - 1
+      - 4
+      min_history: 20
+      season: 4

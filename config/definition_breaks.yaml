@@ -1,0 +1,21 @@
+# A break stops a series from being read as one continuous measure. Forecasts train only on
+# data after the last break and are withheld if too little remains.
+- metric: wireless_mobile_incl_m2m
+  entity: bharti-airtel
+  first_period: 2025-12-31
+  reason: >-
+    TRAI states that Bharti Airtel started including its M2M connections from December 2025.
+    The reported base rose by 68.5 million in one month because of this change.
+  evidence_url: https://www.trai.gov.in/sites/default/files/2026-03/PR_No.32of2026.pdf
+- metric: wireless_mobile_incl_m2m
+  entity: all-operators
+  first_period: 2025-12-31
+  reason: The all-operator total contains the Bharti Airtel M2M change.
+  evidence_url: https://www.trai.gov.in/sites/default/files/2026-03/PR_No.32of2026.pdf
+- metric: mobile_subscribers
+  entity: "*"
+  first_period: 2026-10-31
+  reason: >-
+    TRAI began publishing consumer mobile separately from M2M in the November 2026 report,
+    which gives October and November 2026 only. Earlier reports combine the two.
+  evidence_url: https://www.trai.gov.in/sites/default/files/2026-12/Report_TSD_24122026.pdf

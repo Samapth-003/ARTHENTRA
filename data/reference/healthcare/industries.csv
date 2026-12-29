@@ -1,0 +1,6 @@
+code,name,level,parent_code,scheme,version,profile,coverage_note
+health.hospitals,Hospitals,peer_group,IN060103,research,research v1,hospitals,Listed hospital groups only. Most Indian beds are outside this group.
+health.diagnostics,Diagnostics,peer_group,IN060103,research,research v1,diagnostics,Listed chains only.
+health.pharma,Pharmaceuticals,peer_group,IN060101,research,research v1,pharma,Partial list.
+health.devices,Medical devices,peer_group,IN060102,research,research v1,generic,No members imported yet.
+health.biotech,Biotechnology,peer_group,IN060101,research,research v1,pharma,Partial list.

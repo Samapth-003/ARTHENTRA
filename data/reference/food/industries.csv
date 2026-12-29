@@ -1,0 +1,6 @@
+code,name,level,parent_code,scheme,version,profile,coverage_note
+food.packaged,Packaged food,peer_group,IN040104,research,research v1,food_packaged,Partial list.
+food.dairy,Dairy,peer_group,IN040104,research,research v1,food_other,Partial list. Large cooperatives do not publish quarterly results.
+food.edible_oils,Edible oils,peer_group,IN040101,research,research v1,food_other,No members imported yet.
+food.sugar,Sugar,peer_group,IN040101,research,research v1,food_other,No members imported yet.
+food.delivery,Restaurants and food delivery,peer_group,IN020601,research,research v1,services,Partial list.

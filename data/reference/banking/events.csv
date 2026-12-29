@@ -1,0 +1,3 @@
+entity_id,node_code,title,category,stage,event_date,published_on,url,source_name,group_key
+,banking.psu,Finance Ministry data: public sector bank business reaches ₹301.6 lakh crore at end-September 2026,results,reported,2026-09-30,2026-11-18,https://www.moneylife.in/article/psbs-cross-300-lakh-crore-business-mark-as-h1fy27-profit-jumps-169-percentage-to-record-110-lakh-crore/82216.html,Moneylife,psb-h1fy27
+state-bank-of-india,banking.psu,SBI reports September 2026 quarter results,results,reported,2026-11-03,2026-11-03,https://www.businessworld.in/article/sbi-q2-profit-rises-14-as-net-interest-income-climbs-15-631866,BW Businessworld,sbi-q2fy27

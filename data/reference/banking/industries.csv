@@ -1,0 +1,4 @@
+code,name,level,parent_code,scheme,version,profile,coverage_note
+banking.psu,Public sector banks,peer_group,IN050102,research,research v1,psu_banks,Membership follows the RBI list dated end-March 2025.
+banking.private,Private sector banks,peer_group,IN050102,research,research v1,private_banks,Membership follows the RBI list dated end-March 2025.
+banking.small_finance,Small finance banks,peer_group,IN050102,research,research v1,nbfc,No members imported yet.

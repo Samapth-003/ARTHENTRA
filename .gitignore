@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+data/*.db
+data/*.db-*
+data/cache/
+data/raw/
+# Exchange lists and press tables: their terms do not allow republishing.
+data/private/
+.streamlit/secrets.toml
+.vscode/*
+!.vscode/tasks.json
+.DS_Store

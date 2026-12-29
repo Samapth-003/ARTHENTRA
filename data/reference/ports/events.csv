@@ -1,0 +1,3 @@
+entity_id,node_code,title,category,stage,event_date,published_on,url,source_name,group_key
+vizhinjam-port,ports.non_major,Vizhinjam is counted in ministry cargo data for the first time,regulatory,completed,2026-11-30,2026-12-09,https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Non-Major%20Ports%20November%202026.pdf,"Ministry of Ports, Shipping and Waterways",vizhinjam-pdmp
+deendayal-port,ports.major,"Deendayal Port cargo rises 33.87% over November 2025, about 74% of the growth at all major ports",results,reported,2026-11-30,2026-12-09,https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf,"Ministry of Ports, Shipping and Waterways",major-ports-2026-11

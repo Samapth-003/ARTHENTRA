@@ -1,0 +1,5 @@
+parent_id,child_id,kind,effective_from,effective_to,evidence_url
+reliance-industries,jio-platforms,owns,,,
+jio-platforms,reliance-jio,owns,,,
+vodafone-idea,vodafone-india,merged_from,2018-08-31,,
+vodafone-idea,idea-cellular,merged_from,2018-08-31,,

@@ -1,0 +1,6 @@
+parent_id,child_id,kind,effective_from,effective_to,evidence_url
+smp-kolkata,kolkata-dock,facility_of,,,https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf
+smp-kolkata,haldia-dock,facility_of,,,https://shipmin.gov.in/sites/default/files/Cargo%20handled%20at%20Major%20Ports%20November%202026.pdf
+jnpa,gti-jnpa,facility_of,,,
+adani-ports,mundra-port,operates,,,
+adani-ports,vizhinjam-port,operates,,,

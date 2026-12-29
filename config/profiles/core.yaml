@@ -1,0 +1,152 @@
+# Sector profiles. Add a file to this folder to add a profile; no code change is needed.
+# direction: higher | lower | neutral.  comparable: false keeps a metric visible but
+# stops the application from naming a leader on it.
+profiles:
+  telecom_mobile:
+    name: Indian mobile access
+    nodes: [telecom.mobile_access]
+    entity_types: [operator]
+    total_entity: all-operators
+    scope_note: >-
+      Consumer mobile subscriptions in India. Excludes M2M, fixed wireless, household
+      broadband and operations outside India. Tower companies are not mobile operators.
+    default_peers: [reliance-jio, bharti-airtel, vodafone-idea, bsnl]
+    headline: mobile_subscribers
+    metrics:
+      mobile_subscribers: {label: Mobile subscriptions, unit: subscriptions, frequency: monthly, direction: higher, additive: true, min_base: 100000}
+      wireless_mobile_incl_m2m: {label: Mobile plus M2M subscriptions, unit: subscriptions, frequency: monthly, direction: higher, additive: true, min_base: 100000, note: "Longer history, but Bharti Airtel's reporting changed in December 2025."}
+      m2m_subscribers: {label: M2M connections, unit: subscriptions, frequency: monthly, direction: neutral, additive: true, min_base: 100000, note: Reported apart from people using phones.}
+      active_share: {label: Active share of connections at peak, unit: percent, frequency: monthly, direction: higher, is_ratio: true, max_valid: 100, note: "Peak-day VLR as a share of the reported base. Inbound roamers can push it above 100%."}
+      arpu: {label: Revenue per user per month, unit: inr, frequency: quarterly, direction: higher, comparable: false, note: "Each operator defines ARPU its own way (for example Vodafone Idea reports a blended figure), so no leader is named."}
+    forecast: {metric: wireless_mobile_incl_m2m, frequency: monthly, horizons: [1, 3], min_history: 36, season: 12}
+  telecom_broadband:
+    name: Fixed broadband
+    nodes: [telecom.fixed_broadband]
+    entity_types: [operator]
+    headline: wireline_broadband_subscribers
+    metrics:
+      wireline_broadband_subscribers: {label: Wireline broadband subscribers, unit: subscriptions, frequency: monthly, direction: higher, additive: true, min_base: 100000, note: "The source lists the five largest providers only, rounded to 10,000."}
+  psu_banks:
+    name: Public sector banks
+    nodes: [banking.psu]
+    entity_types: [company]
+    ownership: [government]
+    scope_note: >-
+      Banks the RBI lists under Public Sector Banks. Deposits and advances are
+      whole-bank (global) figures. Private banks are a different peer group.
+    headline: deposits
+    metrics:
+      deposits: {label: Total deposits, unit: inr_crore, frequency: quarterly, direction: higher, additive: true, min_base: 10000}
+      deposits_yoy: {label: Deposit growth over a year, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, is_growth: true}
+      advances: {label: Gross advances, unit: inr_crore, frequency: quarterly, direction: higher, additive: true, min_base: 10000}
+      advances_yoy: {label: Advances growth over a year, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, is_growth: true}
+      gross_npa: {label: Gross NPA ratio, unit: percent, frequency: quarterly, direction: lower, is_ratio: true}
+      net_npa: {label: Net NPA ratio, unit: percent, frequency: quarterly, direction: lower, is_ratio: true}
+      crar: {label: Capital adequacy (CRAR), unit: percent, frequency: quarterly, direction: higher, is_ratio: true}
+      government_holding: {label: Government shareholding, unit: percent, frequency: annual, direction: neutral, is_ratio: true}
+      branches: {label: Branches in India, unit: count, frequency: annual, direction: neutral, additive: true}
+    composite:
+      name: Balanced bank operating view
+      review_status: "Draft thresholds; not yet reviewed by a banking expert"
+      minimum_peers: 3
+      indicators:
+        deposits_yoy: {weight: 0.25, floor: 0, ceiling: 25}
+        gross_npa: {weight: 0.30, floor: 6, ceiling: 0}
+        net_npa: {weight: 0.20, floor: 2, ceiling: 0}
+        crar: {weight: 0.25, floor: 11.5, ceiling: 20}
+    forecast: {metric: deposits, frequency: quarterly, horizons: [1, 4], min_history: 20, season: 4}
+  private_banks:
+    name: Private sector banks
+    nodes: [banking.private]
+    entity_types: [company]
+    headline: branches
+    metrics:
+      branches: {label: Branches in India, unit: count, frequency: annual, direction: neutral, additive: true}
+      deposits: {label: Total deposits, unit: inr_crore, frequency: quarterly, direction: higher, additive: true, min_base: 1000}
+      advances_yoy: {label: Advances growth over a year, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, is_growth: true}
+      gross_npa: {label: Gross NPA ratio, unit: percent, frequency: quarterly, direction: lower, is_ratio: true}
+      government_holding: {label: Government shareholding, unit: percent, frequency: annual, direction: neutral, is_ratio: true}
+    forecast: {metric: deposits, frequency: quarterly, horizons: [1, 4], min_history: 20, season: 4}
+  food_packaged:
+    name: Packaged food
+    nodes: [food.packaged]
+    entity_types: [company]
+    headline: revenue
+    scope_note: Consolidated reported sales. Product mixes differ, so size is not a like-for-like product share.
+    metrics:
+      revenue: {label: Reported sales, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100}
+      revenue_yoy: {label: Sales growth over a year, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, is_growth: true}
+    forecast: {metric: revenue, frequency: quarterly, horizons: [1, 4], min_history: 20, season: 4}
+  hospitals:
+    name: Hospitals
+    nodes: [health.hospitals]
+    entity_types: [company]
+    headline: occupancy
+    metrics:
+      occupancy: {label: Bed occupancy, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, mixed_scope: caveat}
+      hospital_revenue_yoy: {label: Hospital revenue growth over a year, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, is_growth: true, mixed_scope: caveat}
+      hospital_revenue: {label: Hospital revenue, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100, comparable: false, note: "Groups count managed and partner hospitals differently (Max and Aster report network or pro forma figures)."}
+      operating_beds: {label: Operating beds, unit: count, frequency: quarterly, direction: neutral, additive: true}
+      arpob_day: {label: Revenue per occupied bed per day, unit: inr, frequency: quarterly, direction: neutral, comparable: false, note: Definitions differ by hospital group.}
+    forecast: {metric: hospital_revenue, frequency: quarterly, horizons: [1, 4], min_history: 20, season: 4}
+  diagnostics:
+    name: Diagnostics
+    nodes: [health.diagnostics]
+    entity_types: [company]
+    headline: revenue
+    metrics:
+      revenue: {label: Reported revenue, unit: inr_crore, frequency: annual, direction: higher, min_base: 100}
+      ebitda_margin: {label: EBITDA margin, unit: percent, frequency: annual, direction: higher, is_ratio: true}
+  pharma:
+    name: Pharmaceuticals
+    nodes: [health.pharma]
+    entity_types: [company]
+    headline: revenue
+    metrics:
+      revenue: {label: Reported revenue, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100}
+      rnd_intensity: {label: R&D as a share of revenue, unit: percent, frequency: quarterly, direction: neutral, is_ratio: true}
+  real_estate_developers:
+    name: Real estate developers
+    nodes: [realty.developers]
+    entity_types: [company]
+    headline: bookings
+    scope_note: Value of homes and plots booked in the quarter. Not revenue, and not cash collected. One launch can dominate a quarter.
+    metrics:
+      bookings: {label: Sales bookings, unit: inr_crore, frequency: quarterly, direction: higher, additive: true, min_base: 500}
+      bookings_yoy: {label: Booking growth over a year, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, is_growth: true}
+      collections: {label: Customer collections, unit: inr_crore, frequency: quarterly, direction: higher, additive: true, min_base: 100}
+    forecast: {metric: bookings, frequency: quarterly, horizons: [1, 4], min_history: 20, season: 4}
+  reits:
+    name: Real estate investment trusts
+    nodes: [realty.reits]
+    entity_types: [reit]
+    headline: occupancy
+    metrics:
+      occupancy: {label: Committed occupancy, unit: percent, frequency: quarterly, direction: higher, is_ratio: true}
+  ports_major:
+    name: Major ports
+    nodes: [ports.major]
+    entity_types: [port]
+    scope_note: >-
+      The 12 ports under the central ministry. The figure is cargo passing through each port,
+      whoever runs the terminal. Kolkata and Haldia docks are parts of SMP Kolkata and
+      are not added again. Non-major ports are excluded and are a large part of Indian cargo.
+    headline: cargo_total
+    metrics:
+      cargo_total: {label: Cargo handled, unit: tonnes, frequency: monthly, direction: higher, additive: true, min_base: 100000}
+      cargo_overseas: {label: Overseas cargo, unit: tonnes, frequency: monthly, direction: higher, additive: true, min_base: 100000}
+      cargo_coastal: {label: Coastal cargo, unit: tonnes, frequency: monthly, direction: higher, additive: true, min_base: 100000}
+    forecast: {metric: cargo_total, frequency: monthly, horizons: [1, 3], min_history: 36, season: 12}
+  generic:
+    name: General profile
+    nodes: []
+    entity_types: []
+    scope_note: >-
+      Specialised measures are withheld for this group until they are defined and reviewed.
+      Reported revenue is compared when at least two members publish it for the same period.
+    headline: revenue
+    metrics:
+      revenue: {label: Reported revenue, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100}
+      revenue_yoy: {label: Revenue growth over a year, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, is_growth: true}
+      operating_margin: {label: Operating margin, unit: percent, frequency: quarterly, direction: higher, is_ratio: true}
+    forecast: {metric: revenue, frequency: quarterly, horizons: [1, 4], min_history: 20, season: 4}

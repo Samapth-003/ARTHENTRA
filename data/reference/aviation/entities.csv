@@ -1,0 +1,9 @@
+id,name,entity_type,ownership,geography,status,effective_from,effective_to,node_code,membership_status,evidence,evidence_url,note
+indigo,InterGlobe Aviation Limited,company,private,India,active,,,sector.aviation,verified,Named as a domestic airline in figures credited to the aviation regulator (DGCA).,https://airside.in/stats/market-share,Operates IndiGo.
+spicejet,SpiceJet Limited,company,private,India,active,,,sector.aviation,verified,Named as a domestic airline in figures credited to the aviation regulator (DGCA).,https://airside.in/stats/market-share,
+air-india-group,Air India Group,company,private,India,active,,,sector.aviation,verified,Named as a domestic airline in figures credited to the aviation regulator (DGCA).,https://airside.in/stats/market-share,Air India and Air India Express together. No direct listing.
+akasa-air,Akasa Air,company,private,India,active,,,sector.aviation,verified,Named as a domestic airline in figures credited to the aviation regulator (DGCA).,https://airside.in/stats/market-share,No direct listing.
+fly91,Fly91,company,private,India,active,,,sector.aviation,verified,Named as a domestic airline in figures credited to the aviation regulator (DGCA).,https://airside.in/stats/market-share,No direct listing.
+star-air,Star Air,company,private,India,active,,,sector.aviation,verified,Named as a domestic airline in figures credited to the aviation regulator (DGCA).,https://airside.in/stats/market-share,No direct listing.
+alliance-air,Alliance Air,company,government,India,active,,,sector.aviation,verified,Named as a domestic airline in figures credited to the aviation regulator (DGCA).,https://airside.in/stats/market-share,No direct listing.
+indiaone-air,IndiaOne Air,company,private,India,active,,,sector.aviation,verified,Named as a domestic airline in figures credited to the aviation regulator (DGCA).,https://airside.in/stats/market-share,No direct listing.

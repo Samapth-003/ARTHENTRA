@@ -1,0 +1,23 @@
+entity_id,text,context,kind
+smp-kolkata,"Syama Prasad Mookerjee Port, Kolkata",,source_label
+paradip-port,Paradip Port,,source_label
+visakhapatnam-port,Visakhapatnam Port,,source_label
+kamarajar-port,Kamarajar Port,,source_label
+chennai-port,Chennai Port,,source_label
+voc-port,V.O. Chidambaranar Port,,source_label
+cochin-port,Cochin Port,,source_label
+new-mangalore-port,New Mangalore Port,,source_label
+mormugao-port,Mormugao Port,,source_label
+mumbai-port,Mumbai Port,,source_label
+jnpa,Jawaharlal Nehru Port,,source_label
+deendayal-port,Deendayal Port,,source_label
+kolkata-dock,Kolkata Dock System,,source_label
+haldia-dock,Haldia Dock Complex,,source_label
+jnpa,JNPA,,alias
+jnpa,JNPT,,legacy
+jnpa,Nhava Sheva,,alias
+deendayal-port,Kandla,,legacy
+kamarajar-port,Ennore,,legacy
+visakhapatnam-port,Vizag Port,,alias
+voc-port,Tuticorin,,legacy
+adani-ports,APSEZ,,alias

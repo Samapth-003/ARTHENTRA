@@ -1,0 +1,6 @@
+code,name,level,parent_code,scheme,version,profile,coverage_note
+telecom.mobile_access,Mobile access,peer_group,IN100101,research,research v1,telecom_mobile,Every operator named in the TRAI report for the period is included.
+telecom.fixed_broadband,Fixed broadband,peer_group,IN100101,research,research v1,telecom_broadband,TRAI names only the five largest providers each month. The full provider count is not known here.
+telecom.towers,Telecom towers,peer_group,IN100101,research,research v1,generic,Partial list.
+telecom.equipment,Network equipment,peer_group,IN100102,research,research v1,generic,Partial list.
+telecom.enterprise,Enterprise connectivity,peer_group,IN100101,research,research v1,generic,Partial list.

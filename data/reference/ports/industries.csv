@@ -1,0 +1,5 @@
+code,name,level,parent_code,scheme,version,profile,coverage_note
+ports.major,Major ports,peer_group,IN090103,research,research v1,ports_major,All 12 major ports. Their 69 reporting non-major counterparts handled a further 68.04 million tonnes in November 2026 and are outside this group.
+ports.non_major,Non-major ports,peer_group,IN090103,research,research v1,generic,"Partial list. The ministry reports these by state maritime board, not by port."
+ports.operators,Private port operators,peer_group,IN090103,research,research v1,generic,"Companies, not ports. Their cargo overlaps with port figures and must not be added to them."
+ports.terminals,Port terminals,peer_group,IN090103,research,research v1,generic,Facilities inside a port. Already counted in that port.

@@ -1,0 +1,64 @@
+# Measures for the sector list in config/sectors.yaml.
+# Company results mix consolidated and standalone figures, so gaps carry a caveat.
+profiles:
+  company_results:
+    name: Company results
+    scope_note: &scope >-
+      Whole-company results, including business outside this sector. A diversified company
+      looks large in each sector it belongs to. Most figures come from press reports of results.
+    headline: revenue
+    metrics: &results
+      revenue: {label: Reported revenue, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100, mixed_scope: caveat}
+      revenue_yoy: &growth {label: Revenue growth over a year, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, is_growth: true, mixed_scope: caveat, max_valid: 100}
+      net_profit: {label: Net profit, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100, mixed_scope: caveat}
+      net_margin: {label: Net profit as a share of revenue, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, mixed_scope: caveat, max_valid: 100, note: "One-off gains and other income can push it up."}
+    forecast: &quarterly {metric: revenue, frequency: quarterly, horizons: [1, 4], min_history: 20, season: 4}
+  financial_results:
+    name: Financial company results
+    scope_note: >-
+      Banks, lenders, insurers and fund houses earn in different ways, so net profit is the shared
+      measure. Revenue, net interest income and premium are kept apart and are not interchangeable.
+    headline: net_profit
+    metrics:
+      net_profit: {label: Net profit, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100, mixed_scope: caveat}
+      net_interest_income: {label: Net interest income, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100, mixed_scope: caveat}
+      net_interest_income_yoy: {label: Net interest income growth over a year, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, is_growth: true, mixed_scope: caveat, max_valid: 100}
+      premium: {label: Premium income, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100, mixed_scope: caveat, comparable: false, note: "Insurers report gross, net or new-business premium, so no leader is named."}
+      premium_yoy: {label: Premium growth over a year, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, is_growth: true, mixed_scope: caveat, comparable: false, note: "Insurers report gross, net or new-business premium, so no leader is named."}
+      revenue: {label: Reported total income, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100, mixed_scope: caveat, comparable: false, note: "Income means different things for a lender, a broker and an insurer."}
+      revenue_yoy: *growth
+    forecast: {metric: net_profit, frequency: quarterly, horizons: [1, 4], min_history: 20, season: 4}
+  oil_refining:
+    name: Oil companies
+    default_peers: [indian-oil, reliance-industries, bharat-petroleum, hindustan-petroleum, nayara-energy]
+    scope_note: *scope
+    headline: revenue
+    metrics:
+      <<: *results
+      crude_processed: {label: Crude oil processed, unit: tonnes, frequency: monthly, direction: higher, additive: true, min_base: 100000, note: "Printed to 0.1 million tonnes, so small changes are rounding."}
+      crude_processed_fy: {label: Crude oil processed in the financial year, unit: tonnes, frequency: annual, direction: higher, additive: true, min_base: 100000}
+      retail_outlets: {label: Fuel retail outlets, unit: count, frequency: monthly, direction: neutral, additive: true}
+    forecast: *quarterly
+  auto_makers:
+    name: Vehicle makers
+    default_peers: [maruti-suzuki, mahindra-and-mahindra, hero-motocorp, honda-motorcycle, tvs-motor]
+    scope_note: *scope
+    headline: revenue
+    metrics:
+      <<: *results
+      passenger_vehicle_retail: {label: Passenger vehicles sold at retail, unit: count, frequency: monthly, direction: higher, additive: true, min_base: 1000, note: Dealer association count from vehicle registrations.}
+      two_wheeler_retail: {label: Two-wheelers sold at retail, unit: count, frequency: monthly, direction: higher, additive: true, min_base: 1000}
+      three_wheeler_retail: {label: Three-wheelers sold at retail, unit: count, frequency: monthly, direction: higher, additive: true, min_base: 1000}
+      commercial_vehicle_retail: {label: Commercial vehicles sold at retail, unit: count, frequency: monthly, direction: higher, additive: true, min_base: 1000}
+    forecast: *quarterly
+  aviation:
+    name: Airlines and airports
+    scope_note: >-
+      Market share and passengers cover domestic flights only. Revenue covers the whole company,
+      so an airport operator's revenue is not comparable with an airline's.
+    default_peers: [indigo, air-india-group, akasa-air, spicejet, fly91]
+    headline: domestic_market_share
+    metrics:
+      domestic_market_share: {label: Share of domestic passengers, unit: percent, frequency: monthly, direction: higher, is_ratio: true}
+      domestic_passengers: {label: Domestic passengers carried, unit: count, frequency: monthly, direction: higher, additive: true, min_base: 100000}
+      <<: *results

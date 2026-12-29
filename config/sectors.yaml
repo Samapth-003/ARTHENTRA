@@ -1,0 +1,429 @@
+# The sector list shown first in the dashboard. Order here is the order on screen.
+#
+# groups     detailed groups that already exist for this sector; the first one opens first
+# code       a group made for this sector from this file
+# official   NSE-BSE industry codes that are consistent with the sector
+# all_of     official codes whose every member belongs here
+# words      words in a registered company name that suggest the sector (these wait for review)
+# companies  companies placed here by their main business
+#
+# A placement counts as verified only when an exchange file also states a consistent industry.
+# Short press names that only a symbol settles.
+symbols: {ICICI Prudential Life Insurance Company: ICICIPRULI, NRB Bearings: NRBBEARING, IREDA: IREDA, HUDCO: HUDCO, Taj GVK Hotels & Resorts: TAJGVK, Macfos: ROBU, Adani Ports & SEZ: ADANIPORTS, Berger Paints India: BERGEPAINT, GHV Infra Projects: GHVINFRA, Chambal Fertilisers & Chemicals: CHAMBLFERT, Aster DM Healthcare: ASTERDM, Banco Products (India): BANCOINDIA, Bombay Dyeing & Manufacturing Company: BOMDYEING, GIC Re: GICRE, Medi Assist: MEDIASSIST, NSDL: NSDL, CDSL: CDSL, Max Healthcare: MAXHEALTH, IOL Chemicals and Pharma: IOLCP, Quality Power Electrical: QPOWER, Hindware Home Innovation: HINDWAREAP, Fertilisers and Chemicals Travancore: FACT, Deepak Fertilisers & Petrochemicals: DEEPAKFERT}
+# Everyday names, by exchange symbol. Only names that point to one company.
+short_names:
+  SUNPHARMA: [Sun Pharma]
+  DRREDDY: [Dr Reddy's, Dr Reddys, DRL]
+  ZYDUSLIFE: [Zydus Life, Zydus Cadila]
+  TORNTPHARM: [Torrent Pharma]
+  GLENMARK: [Glenmark Pharma]
+  DIVISLAB: [Divi's, Divis Labs, Divi's Labs]
+  GLAXO: [GSK Pharma, GSK India]
+  IPCALAB: [Ipca Labs]
+  ALKEM: [Alkem Labs]
+  PPLPHARMA: [Piramal Pharma]
+  SPARC: [SPARC]
+  TCS: [TCS]
+  HCLTECH: [HCL Tech]
+  LTM: [LTIMindtree]
+  "M&M": [M&M]
+  MARUTI: [Maruti]
+  ULTRACEMCO: [UltraTech]
+  LT: [L&T]
+  HINDUNILVR: [HUL]
+  ONGC: [ONGC]
+  JSWSTEEL: [JSW Steel]
+  SAIL: [SAIL]
+  BEL: [BEL]
+  HAL: [HAL]
+  BHEL: [BHEL]
+sectors:
+- name: Telecom
+  code: sector.telecom
+  detailed_first: true
+  profile: company_results
+  official: [IN1001]
+  words: ['tele(com|communications?|services)?']
+  companies: [Bharti Airtel, Vodafone Idea, Bharti Hexacom, Tata Communications, Tata Teleservices (Maharashtra), Railtel Corporation Of India, Mahanagar Telephone Nigam, Reliance Communications]
+  groups: [telecom.mobile_access, telecom.fixed_broadband, telecom.enterprise]
+- name: Banks
+  year_measure: net_interest_income
+  code: sector.banks
+  detailed_first: true
+  profile: financial_results
+  official: [IN0501]
+  words: ['bank']
+  groups: [banking.psu, banking.private, banking.small_finance]
+- name: Food & Beverages
+  code: sector.food_beverages
+  groups: [food.packaged, food.dairy, food.delivery, food.edible_oils]
+  profile: company_results
+  official: [IN0401, IN0206]
+  words: ['foods?', 'dairy', 'milk', 'beverages?', 'brewer(y|ies)', 'distiller(y|ies)', 'snacks', 'tea', 'coffee', 'rice', 'bakers']
+  companies: [Britannia Industries, Nestle India, Tata Consumer Products, Varun Beverages, United Spirits, United Breweries, Radico Khaitan, Tilaknagar Industries, Allied Blenders and Distillers, Globus Spirits, Piccadily Agro Industries, GM Breweries, Som Distilleries & Breweries, Bikaji Foods International, Gopal Snacks, Prataap Snacks, Hatsun Agro Product, Heritage Foods, Dodla Dairy, Parag Milk Foods, Milky Mist Dairy Food, Vadilal Industries, Kwality Wall's (India), KRBL, LT Foods, GRM Overseas, Patanjali Foods, AWL Agri Business, Gokul Agro Resources, Gujarat Ambuja Exports, Manorama Industries, CCL Products (India), Vintage Coffee and Beverages, Mrs. Bectors Food Specialities, Hindustan Foods, HMA Agro Industries, Venky's (India), Zydus Wellness, Vidhi Specialty Food Ingredients, Jubilant FoodWorks, Devyani International, Sapphire Foods India, Westlife Foodworld, Restaurant Brands Asia, United Foodbrands, Travel Food Services]
+- name: Healthcare
+  code: sector.healthcare
+  groups: [health.hospitals, health.diagnostics, health.devices, health.biotech]
+  profile: company_results
+  official: [IN0601]
+  words: ['hospitals?', 'health ?care', 'medicare', 'diagnostics?', 'medical']
+  companies: [Apollo Hospitals Enterprise, Max Healthcare, Fortis Healthcare, Narayana Hrudayalaya, Aster DM Healthcare, Global Health, Krishna Institute of Medical Sciences, Rainbow Children's Medicare, Healthcare Global Enterprises, Yatharth Hospital & Trauma Care Services, Artemis Medicare, Indraprastha Medical Corporation, Jupiter Life Line Hospitals, Park Medi World, Dr. Agarwal's Health Care, Dr. Lal PathLabs, Metropolis Healthcare, Vijaya Diagnostic Centre, Thyrocare Technologies, Krsnaa Diagnostics, Vimta Labs, Poly Medicure, Laxmi Dental, Nephrocare Health Services, Tarsons Products, MedPlus Health Services, TTK Healthcare, Syngene International, Medi Assist, Jeena Sikho Lifecare]
+- name: Pharmaceuticals
+  code: sector.pharma
+  groups: [health.pharma]
+  profile: company_results
+  official: [IN0601]
+  words: ['pharma(ceuticals?)?', 'pharmachem', 'drugs?', 'remedies', 'life ?sciences?', 'biotech', 'laborator(y|ies)', 'labs', 'lifecare', 'formulations?']
+  companies: [Sun Pharmaceutical, Dr. Reddy's Laboratories, Cipla, Lupin, Aurobindo Pharma, Zydus Lifesciences, Torrent Pharmaceuticals, Alkem Laboratories, Mankind Pharma, Biocon, Glenmark Pharmaceuticals, Divi's Laboratories, Laurus Labs, Ipca Laboratories, Ajanta Pharma, Alembic Pharmaceuticals, Gland Pharma, Emcure Pharmaceuticals, Natco Pharma, Jubilant Pharmova, Piramal Pharma, Granules India, Abbott India, Pfizer, GlaxoSmithKline Pharmaceuticals, Sanofi India, Sanofi Consumer Healthcare India, AstraZeneca Pharma India, Procter & Gamble Health, Eris Lifesciences, Akums Drugs & Pharmaceuticals, Strides Pharma Science, Wockhardt, Marksans Pharma, Neuland Laboratories, Unichem Laboratories, SMS Pharmaceuticals, Aarti Drugs, Aarti Pharmalabs, Alivus Life Sciences, Anthem Biosciences, Sai Life Sciences, Cohance Lifesciences, Concord Biotech, OneSource Specialty Pharma, Morepen Laboratories, FDC, Indoco Remedies, Caplin Point Laboratories, Rubicon Research, Shilpa Medicare, Blue Jet Healthcare, Sudeep Pharma, Innova Captab, Orchid Pharma, Gufic Biosciences, Dishman Carbogen Amcis, Panacea Biotec, Bliss GVS Pharma, Senores Pharmaceuticals, RPG Life Sciences, Lincoln Pharmaceuticals, Supriya Lifescience, NGL Fine-Chem, Hikal, Kopran, Amrutanjan Health Care, IOL Chemicals and Pharma, Corona Remedies, Sigachi Industries, Advanced Enzyme Technologies, Bajaj Healthcare, Solara Active Pharma Sciences, Venus Remedies, Sun Pharma Advanced Research Company]
+- name: Real Estate
+  code: sector.real_estate
+  groups: [realty.developers, realty.platforms]
+  profile: company_results
+  official: [IN0205]
+  all_of: [IN0205]
+  words: ['realt(y|ors)', 'housing', 'developers?', 'estates?', 'propert(y|ies)', 'builders']
+  not_words: ['finance', 'housing fin', 'infra']
+  companies: [DLF, Lodha Developers, Godrej Properties, Prestige Estates Projects, Oberoi Realty, The Phoenix Mills, Brigade Enterprises, Sobha, Puravankara, SignatureGlobal India, Mahindra Lifespace Developers, Sunteck Realty, Kolte-Patil Developers, Anant Raj, Aditya Birla Real Estate, Raymond Realty, Embassy Developments, Ganesh Housing, Sri Lotus Developers and Realty, Arkade Developers, Marathon Nextgen Realty, Ashiana Housing, Omaxe, TARC, Valor Estate, Kalpataru, Hubtown, Shriram Properties, Nirlon, NESCO, WeWork India Management, Smartworks Coworking Spaces, IndiQube Spaces, Pranav Constructions, AGI Infra, Aurum PropTech]
+- name: Real Estate Investment Trusts
+  code: sector.reits
+  groups: [realty.reits]
+  profile: company_results
+  official: [IN0205]
+  words: ['reit']
+  companies: [Embassy Office Parks REIT, Mindspace Business Parks REIT, Nexus Select Trust, Knowledge Realty Trust, Brookfield India Real Estate Trust REIT, Bagmane Prime Office REIT]
+- name: Maritime Industries
+  code: sector.maritime
+  groups: [ports.major, ports.operators, ports.non_major, ports.terminals]
+  profile: company_results
+  official: [IN0901, IN0702]
+  words: ['shipping', 'ports?', 'marine', 'shipyard', 'shipbuilders', 'dock']
+  companies: [Adani Ports & SEZ, JSW Infrastructure, Gujarat Pipavav Port, Mazagon Dock Shipbuilders, Cochin Shipyard, Garden Reach Shipbuilders & Engineers, Shipping Corporation of India, The Great Eastern Shipping Company, Seamec, Knowledge Marine & Engineering Works, Shreeji Shipping Global, Dolphin Offshore, Aegis Vopak Terminals]
+- name: Telecom Equipment & Infra Services
+  code: sector.telecom_equipment
+  groups: [telecom.equipment, telecom.towers]
+  profile: company_results
+  official: [IN1001]
+  words: ['telecom equipment', 'optic(al)? fib(re|er)']
+  companies: [Indus Towers, HFCL, Tejas Networks, Sterlite Technologies, ITI, GTL Infrastructure, Nelco, Avantel, Optiemus Infracom, D-Link (India), Pace Digitek]
+- name: Agriculture & Allied Industries
+  code: sector.agriculture
+  profile: company_results
+  official: [IN0101, IN0401, IN0702]
+  words: ['agro', 'agri[a-z]*', 'seeds?', 'fertili[sz]ers?', 'pesticides?', 'crop', 'farm', 'aqua', 'feeds?', 'tractors?']
+  companies: [Coromandel International, UPL, PI Industries, Bayer CropScience, Rallis India, Dhanuka Agritech, Sharda Cropchem, Sumitomo Chemical India, NACL Industries, India Pesticides, Astec LifeSciences, Bhagiradha Chemicals & Industries, Punjab Chemicals & Crop Protection, Bharat Rasayan, Godrej Agrovet, Kaveri Seed Company, Bombay Super Hybrid Seeds, Chambal Fertilisers & Chemicals, Paradeep Phosphates, Gujarat State Fertilizers & Chemicals, Rashtriya Chemicals & Fertilizers, Fertilisers and Chemicals Travancore, Madhya Bharat Agro Products, Krishana Phoschem, Escorts Kubota, Jain Irrigation Systems, Excel Industries]
+- name: Apparel and Clothes
+  code: sector.apparel
+  profile: company_results
+  official: [IN0202, IN0203, IN0206]
+  words: ['apparels?', 'garments?', 'clothing', 'fashions?', 'knitwear', 'lifestyle brands']
+  companies: [Page Industries, Aditya Birla Fashion & Retail, Aditya Birla Lifestyle Brands, Arvind Fashions, Raymond Lifestyle, Vedant Fashions, Go Fashion (India), Kewal Kiran Clothing, Cantabil Retail India, Monte Carlo Fashions, Lux Industries, Pearl Global Industries, Gokaldas Exports, S.P. Apparels, Kitex Garments, SBC Exports, Sai Silks (Kalamandir), PDS]
+- name: Auto Ancillary
+  code: sector.auto_ancillary
+  profile: company_results
+  official: [IN0201]
+  words: ['auto(motive)? (components?|ancillar(y|ies)|products)', 'axles?', 'wheels?', 'gears?', 'forgings?', 'pistons?', 'brakes?', 'clutch', 'automotive']
+  companies: [Bosch, Samvardhana Motherson International, Motherson Sumi Wiring India, UNO Minda, Bharat Forge, Tube Investments of India, Endurance Technologies, Sona BLW Precision Forgings, Belrise Industries, Minda Corporation, Varroc Engineering, Craftsman Automation, CIE Automotive India, ZF Commercial Vehicle Control Systems India, Sundram Fasteners, Gabriel India, ASK Automotive, Lumax Industries, Lumax Auto Technologies, Pricol, Subros, Suprajit Engineering, Banco Products (India), Jamna Auto Industries, Sansera Engineering, Happy Forgings, Ramkrishna Forgings, Asahi India Glass, Steel Strips Wheels, Wheels India, Rane Holdings, Rane (Madras), Automotive Axles, G N A Axles, FIEM Industries, Sharda Motor Industries, JTEKT India, Jay Bharat Maruti, Rico Auto Industries, Federal-Mogul Goetze (India), India Nippon Electricals, Bharat Seats, S.J.S. Enterprises, Carraro India, Tenneco Clean Air India, LG Balakrishnan & Bros, SPR Auto Technologies, RACL Geartech, India Motor Parts and Accessories, Studds Accessories, Balu Forge Industries, Kross, Nelcast]
+- name: Auto Manufacturers
+  code: sector.auto_manufacturers
+  profile: auto_makers
+  official: [IN0201]
+  words: ['motors', 'motocorp', 'electric mobility']
+  companies: [Maruti Suzuki India, Mahindra & Mahindra, Tata Motors Passenger Vehicles, Tata Motors, Hyundai Motor India, Bajaj Auto, Hero MotoCorp, TVS Motor Company, Eicher Motors, Ashok Leyland, Force Motors, SML Mahindra, Atul Auto, Ather Energy, Ola Electric Mobility, JBM Auto]
+- name: Auto Retail
+  code: sector.auto_retail
+  profile: company_results
+  official: [IN0201, IN0206]
+  companies: [Landmark Cars, Popular Vehicles and Services, CarTrade Tech]
+- name: Aviation
+  code: sector.aviation
+  profile: aviation
+  official: [IN0901, IN0702]
+  words: ['aviation', 'airways', 'airlines?', 'airports?']
+  companies: [InterGlobe Aviation, SpiceJet, GMR Airports]
+- name: Batteries
+  code: sector.batteries
+  profile: company_results
+  official: [IN0201, IN0702, IN0401]
+  words: ['batter(y|ies)']
+  companies: [Exide Industries, Amara Raja Energy & Mobility, HBL Engineering, Eveready Industries India]
+- name: Bearings
+  code: sector.bearings
+  profile: company_results
+  official: [IN0201, IN0702]
+  words: ['bearings?']
+  companies: [Schaeffler India, SKF India (Industrial), Timken India, Menon Bearings, Harsha Engineers International, Rolex Rings, NRB Bearings]
+- name: Building Materials
+  code: sector.building_materials
+  profile: company_results
+  official: [IN0102, IN0202, IN0702, IN0104]
+  words: ['ply(wood|boards?)', 'laminates?', 'granites?', 'marbles?', 'sanitary ?ware', 'pipes?', 'glass']
+  companies: [Astral, Supreme Industries, Finolex Industries, Prince Pipes & Fittings, Century Plyboards (India), Greenply Industries, Greenpanel Industries, Greenlam Industries, Stylam Industries, Cera Sanitaryware, Hindware Home Innovation, Kajaria Ceramics, Somany Ceramics, APL Apollo Tubes, Pokarna, Carysil, Prism Johnson, Interarch Building Solutions, Borosil Renewables, EPack Prefab Technologies, Arisinfra Solutions, Pennar Industries]
+- name: Cement
+  code: sector.cement
+  profile: company_results
+  official: [IN0102]
+  words: ['cements?']
+  companies: [UltraTech Cement, Ambuja Cements, ACC, Shree Cement, Dalmia Bharat, JK Cement, The Ramco Cements, Nuvoco Vistas Corporation, Birla Corporation, JK Lakshmi Cement, JSW Cement, India Cements, Star Cement, HeidelbergCement India, Orient Cement, Sagar Cements, Mangalam Cement, KCP]
+- name: Ceramic Products
+  code: sector.ceramics
+  profile: company_results
+  official: [IN0202, IN0102, IN0702]
+  words: ['ceramics?', 'granito', 'tiles?', 'vitrified', 'porcelain']
+  companies: [Kajaria Ceramics, Somany Ceramics, Varmora Granito, Cera Sanitaryware, Carborundum Universal]
+- name: Chemicals
+  code: sector.chemicals
+  profile: company_results
+  official: [IN0101]
+  all_of: [IN0101]
+  words: ['chemicals?', 'chem', 'organics?', 'petrochem(icals)?', 'alkalies']
+  companies: [SRF, Pidilite Industries, Tata Chemicals, Deepak Nitrite, Aarti Industries, Atul, Gujarat Fluorochemicals, Navin Fluorine International, Himadri Speciality Chemical, BASF India, Linde India, Vinati Organics, Fine Organic Industries, Galaxy Surfactants, Alkyl Amines Chemicals, Balaji Amines, Clean Science and Technology, Laxmi Organic Industries, Anupam Rasayan India, Aether Industries, Acutaas Chemicals, Neogen Chemicals, Privi Speciality Chemicals, Jubilant Ingrevia, PCBL Chemical, Sudarshan Chemical Industries, Rossari Biotech, Epigral, GHCL, DCW, DCM Shriram, Archean Chemical Industries, Tatva Chintan Pharma Chem, Fineotex Chemical, NOCIL, Chemplast Sanmar, Gujarat Alkalies and Chemicals, Gujarat Narmada Valley Fertilizers & Chemicals, Deepak Fertilisers & Petrochemicals, Bodal Chemicals, Camlin Fine Sciences, Vishnu Chemicals, Elantas Beck India, Yasho Industries, TANFAC Industries, Tamilnadu Petroproducts, Manali Petrochemicals, S H Kelkar and Company, Paushak, J.G. Chemicals, Meghmani Organics, India Glycols, Styrenix Performance Materials, Solar Industries India, Apcotex Industries, Kama Holdings, Godrej Industries, Grauer & Weil (India), Platinum Industries, Prasol Chemicals, Indo Borax & Chemicals, The Andhra Sugars, Shree Pushkar Chemicals & Fertilisers]
+- name: Defence
+  code: sector.defence
+  profile: company_results
+  official: [IN0702]
+  words: ['defen[cs]e', 'aerospace', 'aeronautics']
+  companies: [Hindustan Aeronautics, Bharat Electronics, Bharat Dynamics, Mazagon Dock Shipbuilders, Data Patterns (India), Astra Microwave Products, Zen Technologies, MTAR Technologies, Paras Defence and Space Technologies, Apollo Micro Systems, Azad Engineering, Dynamatic Technologies, Unimech Aerospace and Manufacturing, Premier Explosives, ideaForge Technology, Aequs, PTC Industries, BEML, Rossell Techsys, AXISCADES Technologies]
+- name: Distributors
+  code: sector.distributors
+  profile: company_results
+  official: [IN0901, IN0801, IN0206]
+  words: ['distributors?', 'traders?', 'trading', 'peripherals']
+  companies: [Redington, Rashi Peripherals, Adani Enterprises, SG Mart, Creative Newtech, MSTC, Balmer Lawrie & Company]
+- name: E-Commerce/App based Aggregator
+  code: sector.ecommerce
+  profile: company_results
+  official: [IN0206, IN0501, IN0801, IN0901]
+  words: ['e ?commerce']
+  companies: [Eternal, Swiggy, FSN E-Commerce Ventures, Meesho, Lenskart Solutions, Brainbees Solutions, Honasa Consumer, PB Fintech, One 97 Communications, One MobiKwik Systems, Urban Company, Le Travenues Technology, Easy Trip Planners, TBO Tek, Info Edge (India), IndiaMART InterMESH, Just Dial, CarTrade Tech, BlackBuck, Shiprocket, Billionbrains Garage Ventures, Zaggle Prepaid Ocean Services, Pine Labs, Moneyview, AvenuesAI]
+- name: Education
+  code: sector.education
+  profile: company_results
+  official: [IN0206, IN0204]
+  words: ['educations?(al)?', 'learning', 'schools?', 'academy', 'edutech']
+  companies: [Physicswallah, NIIT, NIIT Learning Systems, Crizac, Navneet Education, MPS, DOMS Industries]
+- name: Electrical Appliances
+  code: sector.electrical_appliances
+  profile: company_results
+  official: [IN0202]
+  words: ['appliances?']
+  companies: [Havells India, Voltas, Blue Star, LG Electronics India, Crompton Greaves Consumer Electricals, Orient Electric, V-Guard Industries, Bajaj Electricals, TTK Prestige, Symphony, IFB Industries, Eureka Forbes, Butterfly Gandhimathi Appliances, Stove Kraft, Bosch Home Comfort India]
+- name: Electrical Equipment
+  code: sector.electrical_equipment
+  profile: company_results
+  official: [IN0702]
+  words: ['electricals?', 'cables?', 'transformers?', 'switchgears?', 'wires?', 'solar']
+  companies: [Siemens, ABB India, CG Power and Industrial Solutions, Hitachi Energy India, GE Vernova T&D India, Bharat Heavy Electricals, Suzlon Energy, Waaree Energies, Premier Energies, Emmvee Photovoltaic Power, Vikram Solar, Inox Wind, Polycab India, KEI Industries, R R Kabel, Finolex Cables, Apar Industries, Schneider Electric Infrastructure, Triveni Power Transmission, TD Power Systems, Voltamp Transformers, Shilchar Technologies, Atlanta Electricals, Indo Tech Transformers, Bharat Bijlee, Genus Power Infrastructures, Quality Power Electrical, Transrail Lighting, Diamond Power Infrastructure, Paramount Communications, Dynamic Cables, V Marc India, Ram Ratna Wires, Precision Wires India, KSH International, Fujiyama Power Systems, Saatvik Green Energy, Sterling and Wilson Renewable Energy, Waaree Renewable Technologies, Surya Roshni, Exicom Tele-Systems, Skipper, Karamtara Engineering, GE Power India, Techno Electric & Engineering, Servotech Renewable Power System, Spectrum Electrical Industries, Modison]
+- name: Electronic Manufacturers
+  code: sector.electronics
+  profile: company_results
+  official: [IN0202, IN0702, IN0801]
+  words: ['electronics?', 'semiconductors?', 'microsystems']
+  companies: [Dixon Technologies, Kaynes Technology India, Syrma SGS Technology, Amber Enterprises India, PG Electroplast, Avalon Technologies, Cyient DLM, Centum Electronics, EPACK Durable, Aditya Infotech, Virtuoso Optoelectronics, Honeywell Automation India, MIC Electronics, Rishabh Instruments, Netweb Technologies India, GNG Electronics, Macfos, KRN Heat Exchanger and Refrigeration]
+- name: Engineering
+  code: sector.engineering
+  profile: company_results
+  official: [IN0702, IN0901, IN0701]
+  words: ['engineer(s|ing)', 'machiner(y|ies)', 'machine tools?', 'engines?', 'pumps?', 'compressors?']
+  companies: [Larsen & Toubro, Cummins India, Thermax, AIA Engineering, Elgi Equipments, Kirloskar Oil Engines, Kirloskar Brothers, Kirloskar Pneumatic Company, Ingersoll Rand (India), Carborundum Universal, Grindwell Norton, Jyoti CNC Automation, Action Construction Equipment, Ajax Engineering, KSB, Shakti Pumps (India), Oswal Pumps, WPIL, Praj Industries, Elecon Engineering Company, Shanthi Gears, LMW, Isgec Heavy Engineering, GMM Pfaudler, HLE Glascoat, The Anup Engineering, INOX India, Engineers India, Greaves Cotton, 3M India, Ador Welding, Wendt (India), Standard Engineering Technology, Lloyds Engineering Works, Walchandnagar Industries, DEE Development Engineers, Windsor Machines, Yuken India, Steelcast, Technocraft Industries (India), Eimco Elecon (India), Kabra Extrusiontechnik, Uniparts India, Aeroflex Industries, Sanghvi Movers]
+- name: FMCG
+  code: sector.fmcg
+  profile: company_results
+  official: [IN0401]
+  all_of: [IN0401]
+  words: ['consumer (products|care)', 'soaps?', 'cosmetics?', 'tobacco']
+  companies: [Hindustan Unilever, ITC, Nestle India, Britannia Industries, Dabur India, Godrej Consumer Products, Marico, Colgate-Palmolive (India), Procter & Gamble Hygiene and Health Care, Emami, Gillette India, Jyothy Labs, Bajaj Consumer Care, Honasa Consumer, Godfrey Phillips India, VST Industries, Patanjali Foods, Tata Consumer Products, Flair Writing Industries]
+- name: Financial Services
+  code: sector.financial_services
+  profile: financial_results
+  official: [IN0501]
+  all_of: [IN0501]
+  words: ['financ(e|ial|iers?)', 'finserv(e)?', 'fincorp', 'capital', 'securities', 'investments?', 'leasing', 'credit', 'holdings', 'wealth']
+  not_words: ['bank', 'insurance']
+  companies: [Bajaj Finance, Bajaj Finserv, Shriram Finance, Jio Financial Services, Muthoot Finance, Cholamandalam Investment & Finance, Power Finance Corporation, REC, Indian Railway Finance Corporation, HDB Financial Services, Tata Capital, Aditya Birla Capital, L&T Finance, LIC Housing Finance, Mahindra & Mahindra Financial Services, Sundaram Finance, Manappuram Finance, IIFL Finance, Piramal Finance, Poonawalla Fincorp, PNB Housing Finance, Can Fin Homes, HUDCO, IREDA, SBI Cards and Payment Services, CreditAccess Grameen, Five-Star Business Finance, Aadhar Housing Finance, AAVAS Financiers, Home First Finance Company India, Aptus Value Housing Finance India, India Shelter Finance Corporation, Capri Global Capital, SBFC Finance, MAS Financial Services, Northern Arc Capital, Satin Creditcare Network, Fusion Finance, IFCI, Sammaan Capital, Edelweiss Financial Services, JM Financial, Motilal Oswal Financial Services, Angel One, 360 ONE WAM, Nuvama Wealth Management, Anand Rathi Wealth, IIFL Capital Services, Geojit Financial Services, 5paisa Capital, SMC Global Securities, Choice International, HDFC Asset Management Company, Nippon Life India Asset Management, Aditya Birla Sun Life AMC, UTI Asset Management Company, Canara Robeco Asset Management Company, Prudent Corporate Advisory Services, BSE, Multi Commodity Exchange of India, Indian Energy Exchange, CDSL, NSDL, Computer Age Management Services, KFin Technologies, Cholamandalam Financial Holdings, Religare Enterprises, Authum Investment & Infrastructure, Tourism Finance Corporation of India, PTC India Financial Services, SG Finserve, Aye Finance, Share India Securities, Anand Rathi Share and Stock Brokers, PNB Gilts]
+- name: Footwear
+  code: sector.footwear
+  profile: company_results
+  official: [IN0202, IN0206]
+  words: ['footwears?', 'shoes?']
+  companies: [Bata India, Relaxo Footwears, Metro Brands, Campus Activewear, Mirza International, Superhouse]
+- name: Furniture
+  code: sector.furniture
+  profile: company_results
+  official: [IN0202]
+  words: ['furnitures?', 'furnishings?', 'mattress(es)?']
+  companies: [Wakefit Innovations, Sheela Foam, Nilkamal]
+- name: Gas Distribution
+  code: sector.gas_distribution
+  profile: company_results
+  official: [IN0301]
+  words: ['gas']
+  not_words: ['oil', 'engineering']
+  companies: [GAIL, Petronet LNG, Indraprastha Gas, Mahanagar Gas, Adani Total Gas, Aegis Logistics, Confidence Petroleum India, IRM Energy]
+- name: Hospitality
+  code: sector.hospitality
+  profile: company_results
+  official: [IN0206]
+  words: ['hotels?', 'resorts?', 'hospitality']
+  companies: [Indian Hotels Company, ITC Hotels, EIH, Chalet Hotels, Lemon Tree Hotels, Leela Palaces Hotels & Resorts, Ventive Hospitality, SAMHI Hotels, Juniper Hotels, Taj GVK Hotels & Resorts, Oriental Hotels, Brigade Hotel Ventures, Benares Hotels, India Tourism Development Corporation, Mahindra Holidays & Resorts India, Thomas Cook (India), Wonderla Holidays, Delta Corp]
+- name: Information Technology
+  code: sector.information_technology
+  profile: company_results
+  official: [IN0801]
+  all_of: [IN0801]
+  words: ['infotech', 'software', 'technolog(y|ies)', 'infosystems?', 'systems', 'digital', 'cyber']
+  companies: [Tata Consultancy Services, Infosys, HCL Technologies, Wipro, Tech Mahindra, LTM, Persistent Systems, Coforge, Mphasis, Hexaware Technologies, L&T Technology Services, KPIT Technologies, Tata Technologies, Oracle Financial Services Software, Cyient, Zensar Technologies, Birlasoft, Sonata Software, Mastek, Happiest Minds Technologies, Intellect Design Arena, Newgen Software Technologies, Latent View Analytics, Aurionpro Solutions, Nucleus Software Exports, RateGain Travel Technologies, C.E. Info Systems, Tanla Platforms, Affle 3i, Route Mobile, R Systems International, Ramco Systems, Saksoft, Sasken Technologies, InfoBeans Technologies, Expleo Solutions, Genesys International Corporation, eMudhra, E2E Networks, Black Box, Moschip Technologies]
+- name: Infrastructure
+  code: sector.infrastructure
+  profile: company_results
+  official: [IN0701, IN0901, IN0702]
+  all_of: [IN0701]
+  words: ['infra(structures?|projects?|tech)?', 'constructions?', 'buildcon', 'roads?', 'highways?']
+  companies: [Larsen & Toubro, Kalpataru Projects International, KEC International, NCC, Afcons Infrastructure, NBCC (India), IRB Infrastructure Developers, Dilip Buildcon, G R Infraprojects, Cemindia Projects, PNC Infratech, J. Kumar Infraprojects, KNR Constructions, H.G. Infra Engineering, PSP Projects, Ceigall India, Welspun Enterprises, Hindustan Construction Company, Ramky Infrastructure, Man Infraconstruction, Jyoti Structures, Garuda Construction & Engineering, Bajel Projects]
+- name: Insurance
+  year_measure: premium
+  code: sector.insurance
+  profile: financial_results
+  official: [IN0501]
+  words: ['insurance', 'assurance', 'reinsurance']
+  companies: [Life Insurance Corporation of India, SBI Life Insurance Company, HDFC Life Insurance Company, ICICI Prudential Life Insurance Company, Max Financial Services, Canara HSBC Life Insurance, ICICI Lombard General Insurance, New India Assurance, GIC Re, Star Health and Allied Insurance Company, Go Digit General Insurance, Niva Bupa Health Insurance Company]
+- name: Jewellery
+  code: sector.jewellery
+  profile: company_results
+  official: [IN0202]
+  words: ['jewell?er(s|y)', 'jewels?', 'gold', 'diamonds?', 'gems?']
+  companies: [Titan Company, Kalyan Jewellers India, P N Gadgil Jewellers, Senco Gold, Thangamayil Jewellery, PC Jeweller, Tribhovandas Bhimji Zaveri, BlueStone Jewellery and Lifestyle, Sky Gold and Diamonds, Shringar House of Mangalsutra, Shanti Gold International, Goldiam International, Renaissance Global, Vaibhav Global, D. P. Abhushan, International Gemological Institute]
+- name: Leather
+  code: sector.leather
+  profile: company_results
+  official: [IN0202, IN0203]
+  words: ['leathers?', 'tanner(y|ies)']
+  companies: [Superhouse, Mirza International, Mayur Uniquoters]
+- name: Logistics
+  code: sector.logistics
+  profile: company_results
+  official: [IN0901]
+  words: ['logistics?', 'transport(ation)?', 'cargo', 'freight', 'warehousing', 'supply chain', 'roadways', 'courier']
+  companies: [Delhivery, Blue Dart Express, Container Corporation of India, Shadowfax Technologies, TVS Supply Chain Solutions, Mahindra Logistics, Transport Corporation of India, VRL Logistics, Allcargo Logistics, Gateway Distriparks, Navkar Corporation, Aegis Logistics, BlackBuck, Shiprocket]
+- name: Media & Entertainment
+  code: sector.media
+  profile: company_results
+  official: [IN0204]
+  all_of: [IN0204]
+  words: ['media', 'entertainments?', 'films?', 'television', 'broadcast(ing)?', 'news', 'publications?', 'studios?', 'pictures', 'music']
+  companies: [Sun TV Network, Zee Entertainment, PVR INOX, Network18 Media & Investments, Prime Focus, Saregama India, Tips Music, Nazara Technologies, D B Corp, Jagran Prakashan, Hathway Cable & Datacom, Balaji Telefilms, Signpost India, Imagicaaworld Entertainment]
+- name: Metals & Mining
+  code: sector.metals_mining
+  profile: company_results
+  official: [IN0103]
+  all_of: [IN0103]
+  words: ['steels?', 'metals?', 'ispat', 'alumini?um', 'copper', 'zinc', 'mining', 'minerals?', 'iron', 'alloys?', 'coal']
+  companies: [Tata Steel, JSW Steel, Hindalco Industries, Vedanta, Vedanta Aluminium Metal, Steel Authority of India, Jindal Steel, Jindal Stainless, Coal India, Hindustan Zinc, National Aluminium Company, NMDC, NMDC Steel, Lloyds Metals & Energy, APL Apollo Tubes, Welspun Corp, Shyam Metalics and Energy, Jindal Saw, Ratnamani Metals & Tubes, Maharashtra Seamless, Godawari Power & Ispat, Sarda Energy & Minerals, Sandur Manganese & Iron Ores, Gujarat Mineral Development, MOIL, KIOCL, Gravita India, Pondy Oxides & Chemicals, Jain Resource Recycling, Kirloskar Ferrous Industries, Electrosteel Castings, Jayaswal Neco Industries, Jai Balaji Industries, Gallantt Ispat, Sunflag Iron & Steel, Usha Martin, Kalyani Steels, Mukand, Prakash Industries, Goodluck India, Sambhv Steel Tubes, Venus Pipes and Tubes, Hariom Pipe Industries, JTL Industries, Man Industries, MSP Steel & Power, Indian Metals & Ferro Alloys, Ashapura Minechem, Bansal Wire Industries, Bharat Wire Ropes, Rajratan Global Wire, Vardhman Special Steels, Welspun Specialty Solutions, Shivalik Bimetal Controls, MMP Industries, Graphite India, NAVA]
+- name: Oil
+  code: sector.oil
+  profile: oil_refining
+  official: [IN0301]
+  words: ['oil', 'petroleum', 'petro', 'refiner(y|ies)', 'lubricants?', 'drilling', 'offshore']
+  not_words: ['edible', 'castor']
+  companies: [Reliance Industries, Indian Oil, Bharat Petroleum Corporation, Hindustan Petroleum Corporation, Oil and Natural Gas Corporation, Oil India, Mangalore Refinery and Petrochemicals, Chennai Petroleum Corporation, Vedanta Oil and Gas, Castrol India, Gulf Oil Lubricants India, Savita Oil Technologies, Gandhar Oil Refinery (India), Hindustan Oil Exploration Company, Deep Industries, Antelopus Selan Energy, Asian Energy Services]
+- name: Packaging
+  code: sector.packaging
+  profile: company_results
+  official: [IN0702, IN0101]
+  words: ['pack(aging)?', 'polyfilms?', 'polyplast', 'containers?', 'cartons?']
+  companies: [UFlex, EPL, Huhtamaki India, TCPL Packaging, AGI Greenpac, Time Technoplast, Polyplex Corporation, Cosmo First, Garware Hi-Tech Films, Xpro India]
+- name: Paints
+  code: sector.paints
+  profile: company_results
+  official: [IN0202, IN0101]
+  words: ['paints?', 'coatings?']
+  companies: [Asian Paints, Berger Paints India, Kansai Nerolac Paints, JSW Dulux, Indigo Paints, Sirca Paints India, Grasim Industries]
+- name: Paper
+  code: sector.paper
+  profile: company_results
+  official: [IN0104]
+  all_of: [IN0104]
+  words: ['papers?', 'pulp']
+  companies: [JK Paper, West Coast Paper Mills, Seshasayee Paper and Boards, Andhra Paper]
+- name: Plastic and Polymers
+  code: sector.plastics
+  profile: company_results
+  official: [IN0702, IN0101]
+  words: ['plastics?', 'polymers?', 'plast', 'poly[a-z]*']
+  companies: [Supreme Industries, Astral, Finolex Industries, Prince Pipes & Fittings, Supreme Petrochem, Kingfa Science & Technology (India), Bhansali Engineering Polymers, Shaily Engineering Plastics, Ddev Plastiks Industries, Responsive Industries, Safari Industries (India), VIP Industries, Time Technoplast, Nilkamal, Cello World, Premier Polyfilm]
+- name: Power
+  code: sector.power
+  profile: company_results
+  official: [IN1101, IN1102]
+  all_of: [IN1101]
+  words: ['power', 'energy', 'electricity', 'renewables?']
+  companies: [NTPC, Power Grid Corporation of India, Adani Power, Tata Power Company, JSW Energy, NHPC, Torrent Power, CESC, Adani Green Energy, NLC India, SJVN, NTPC Green Energy, Reliance Power, Jaiprakash Power Ventures, RattanIndia Power, Vedanta Power, PTC India, ACME Solar Holdings, Juniper Green Energy, KPI Green Energy, KP Energy, GMR Power and Urban Infra, Inox Green Energy Services]
+- name: Professional Services
+  code: sector.professional_services
+  profile: company_results
+  official: [IN0901, IN0801]
+  not_words: ['tata consultancy', 'finance']
+  words: ['consultan(ts|cy)', 'advisory', 'staffing', 'management services', 'facilit(y|ies)']
+  companies: [Quess Corp, Teamlease Services, SIS, Updater Services, Bluspring Enterprises, Firstsource Solutions, eClerx Services, Sagility, Inventurus Knowledge Solutions, Indegene, Hinduja Global Solutions, BLS International Services, BLS E-Services, CMS Info Systems, One Point One Solutions, Alldigi Tech, RITES]
+- name: Railways
+  code: sector.railways
+  profile: company_results
+  official: [IN0701, IN0702, IN0901, IN0206, IN0501]
+  words: ['rail(way|ways)?', 'wagons?']
+  companies: [Indian Railway Catering And Tourism Corporation, Rail Vikas Nigam, IRCON International, RITES, Jupiter Wagons, Titagarh Rail Systems, Texmaco Rail & Engineering, BEML, Kernex Microsystems (India), HBL Engineering]
+- name: Rating Agencies
+  code: sector.rating_agencies
+  profile: company_results
+  official: [IN0501]
+  words: ['ratings?']
+  companies: [CRISIL, ICRA, CARE Ratings]
+- name: Refractories
+  code: sector.refractories
+  profile: company_results
+  official: [IN0702]
+  words: ['refractor(y|ies)']
+  companies: [RHI Magnesita India, Vesuvius India, IFGL Refractories, Raghav Productivity Enhancers]
+- name: Retail Chains
+  code: sector.retail
+  profile: company_results
+  official: [IN0206]
+  words: ['retail', 'marts?', 'supermarts?', 'stores?']
+  companies: [Avenue Supermarts, Trent, Vishal Mega Mart, V-Mart Retail, V2 Retail, Shoppers Stop, Baazar Style Retail, Electronics Mart India, Aditya Vision, MedPlus Health Services, Metro Brands, Ethos]
+- name: Rubber Products
+  code: sector.rubber
+  profile: company_results
+  official: [IN0702, IN0201, IN0101]
+  words: ['rubbers?', 'elastomers?', 'belting', 'latex']
+  companies: [Tinna Rubber and Infrastructure, PIX Transmissions, GRP, Apcotex Industries, NOCIL, PCBL Chemical]
+- name: Sugar
+  code: sector.sugar
+  groups: [food.sugar]
+  profile: company_results
+  official: [IN0401]
+  words: ['sugars?', 'chini', 'khandsari']
+  companies: [Balrampur Chini Mills, Triveni Engineering & Industries, EID Parry (India), Shree Renuka Sugars, Dalmia Bharat Sugar & Industries, Uttam Sugar Mills]
+- name: Textiles
+  code: sector.textiles
+  profile: company_results
+  official: [IN0203]
+  all_of: [IN0203]
+  words: ['textiles?', 'spinn(ers|ing)', 'cotton', 'cot(spin|ex|fab)', 'fabrics?', 'synthetics?', 'silks?', 'denim', 'yarns?', 'weav(ers|ing)', 'syntex', 'filaments?']
+  companies: [K.P.R. Mill, Vardhman Textiles, Welspun Living, Trident, Arvind, Raymond, Indo Count Industries, Alok Industries, Nitin Spinners, Sportking India, Siyaram Silk Mills, Jindal Worldwide, Filatex India, Indo Rama Synthetics (India), Garware Technical Fibres, Ganesha Ecosphere, Bombay Dyeing & Manufacturing Company, Century Enka, AYM Syntex, Kusumgar, Pashupati Cotspin, Faze Three, SRF]
+- name: Tyre
+  code: sector.tyre
+  profile: company_results
+  official: [IN0201]
+  words: ['tyres?', 'tires?']
+  companies: [MRF, Apollo Tyres, Balkrishna Industries, CEAT, JK Tyre & Industries, TVS Srichakra, Goodyear India]
+- name: Waste Management
+  code: sector.waste
+  profile: company_results
+  official: [IN1102, IN0901, IN0103]
+  words: ['waste', 'recycl(ing|ers?)', 'enviro[a-z]*', 'e ?waste']
+  companies: [Antony Waste Handling Cell, Ganesha Ecosphere, Gravita India, Jain Resource Recycling, Ramky Infrastructure]
+- name: Water Distribution
+  code: sector.water
+  profile: company_results
+  official: [IN1102, IN0702, IN0701]
+  words: ['water', 'aqua ?tech']
+  not_words: ['logistics', 'waterbase']
+  companies: [VA Tech Wabag, EMS, Ion Exchange (India), WPIL, Welspun Enterprises]

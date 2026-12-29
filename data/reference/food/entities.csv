@@ -1,0 +1,10 @@
+id,name,entity_type,ownership,geography,status,effective_from,effective_to,node_code,membership_status,evidence,evidence_url,note
+nestle-india,Nestlé India,company,private,India,active,,,food.packaged,verified,Reports packaged food sales in its quarterly results.,https://www.venturasecurities.com/blog/fmcg-sales-grow-25-in-q2fy27-margins-continue-to-be-under-pressure/,
+britannia-industries,Britannia Industries,company,private,India,active,,,food.packaged,verified,Reports packaged food sales in its quarterly results.,https://www.exchange4media.com/marketing-news/britannia-industries-q2-net-sales-rise-166-to-rs-5542-crore-159961.html,
+tata-consumer-products,Tata Consumer Products,company,private,India,active,,,food.packaged,verified,"Sells tea, salt, pulses and packaged foods.",https://www.tataconsumer.com/news/results-quarter-ended-30th-september-2026,
+bikaji-foods,Bikaji Foods International,company,private,India,active,,,food.packaged,review,Listed from general knowledge. Confirm against an exchange or regulator directory.,,
+gcmmf-amul,Gujarat Cooperative Milk Marketing Federation,cooperative,cooperative,India,active,,,food.dairy,review,Listed from general knowledge. Confirm against an exchange or regulator directory.,,Cooperative that owns the Amul brand. Not listed.
+amul,Amul,brand,cooperative,India,active,,,,,,,"Brand, not a company."
+mother-dairy,Mother Dairy Fruit & Vegetable,company,government,India,active,,,food.dairy,review,Listed from general knowledge. Confirm against an exchange or regulator directory.,,
+eternal,Eternal (Zomato),company,private,India,active,,,food.delivery,review,Listed from general knowledge. Confirm against an exchange or regulator directory.,,
+hindustan-unilever,Hindustan Unilever,company,private,India,active,,,IN040107,verified,Diversified consumer company; food is one part of its sales.,https://www.venturasecurities.com/blog/fmcg-sales-grow-25-in-q2fy27-margins-continue-to-be-under-pressure/,

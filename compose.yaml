@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: arthanetra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: arthanetra
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arthanetra"]
+      interval: 5s
+      retries: 12
+  app:
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: postgresql+psycopg2://arthanetra:${POSTGRES_PASSWORD}@db:5432/arthanetra
+      ARTHANETRA_ADMIN_TOKEN: ${ARTHANETRA_ADMIN_TOKEN:-}
+    ports: ["127.0.0.1:8000:8000", "127.0.0.1:8501:8501"]
+volumes:
+  database:
