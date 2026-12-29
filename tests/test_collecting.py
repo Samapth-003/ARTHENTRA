@@ -106,3 +106,9 @@ def test_a_busy_news_index_does_not_hold_up_the_rest(monkeypatch):
     monkeypatch.setattr(news, "BUDGET", 60)
     news.fetch(Busy(), companies)
     assert len(calls) == 6
+
+
+def test_short_names_are_searched_without_quotation_marks():
+    assert news._term("ONGC") == "ONGC" and news._term("Sun Pharma") == '"Sun Pharma"'
+    with pytest.raises(FetchError, match="too short"):
+        news.read("The specified phrase is too short.", NAMES)

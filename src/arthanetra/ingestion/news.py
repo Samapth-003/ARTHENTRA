@@ -69,9 +69,16 @@ def _tidy(title: str) -> str:
     return re.sub(r"\s+", " ", title).strip()[:300]
 
 
+def _term(name: str) -> str:
+    """The index refuses a short word in quotation marks, and needs them around several words."""
+    return name if name.isalnum() else f'"{name}"'
+
+
 def read(text: str, names: dict[str, str]) -> list[dict[str, str]]:
     """Articles whose title names exactly one of the companies searched for."""
     rows = []
+    if not text.lstrip().startswith("{"):
+        raise FetchError(f"the news index said: {text.strip()[:120] or 'nothing'}")
     for item in json.loads(text, strict=False).get("articles", []):
         title, url = _tidy(str(item.get("title", ""))), str(item.get("url", ""))
         about = [s for s, n in names.items() if re.search(rf"(?<!\w){re.escape(n)}(?!\w)", title, re.I)]
@@ -99,7 +106,7 @@ def fetch(fetcher: Fetcher, companies: list[dict[str, str]], days: int = 7) -> t
             problems.append("the time for headlines ran out")
             break
         group = {s: names[s] for s in symbols[start : start + GROUP]}
-        query = "(" + " OR ".join(f'"{n}"' for n in group.values()) + ") sourcecountry:IN sourcelang:english"
+        query = "(" + " OR ".join(_term(n) for n in group.values()) + ") sourcecountry:IN sourcelang:english"
         url = f"{API}?query={quote(query)}&mode=artlist&format=json&maxrecords=200&timespan={days}d&sort=datedesc"
         fetcher.sleep(PAUSE)
         try:
