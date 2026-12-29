@@ -44,7 +44,7 @@ def test_headlines_are_merged_without_repeats():
     ]
     old = [{**base, "title": "An old story about a factory", "url": "https://c.in/3", "published_on": "2026-08-01"}]
     assert len(news.merge(old, new, today)) == 1
-    many = [{**base, "title": f"{w} news about the company", "url": f"https://a.in/{w}"} for w in "abcdefghij"]
+    many = [{**base, "title": f"plant{i} order{i} city{i}", "url": f"https://a.in/{i}"} for i in range(10)]
     assert len(news.merge([], many, today)) == news.PER_COMPANY
 
 
@@ -112,3 +112,10 @@ def test_short_names_are_searched_without_quotation_marks():
     assert news._term("ONGC") == "ONGC" and news._term("Sun Pharma") == '"Sun Pharma"'
     with pytest.raises(FetchError, match="too short"):
         news.read("The specified phrase is too short.", NAMES)
+
+
+def test_headlines_about_another_bank_are_not_mixed_up():
+    text = json.dumps({"articles": [article("Union Bank of India plans infrastructure bonds of 10,000 crore")]})
+    assert news.read(text, {"BANKINDIA": "Bank of India"}) == []
+    text = json.dumps({"articles": [article("Bank of India raises lending rates by 25 basis points")]})
+    assert len(news.read(text, {"BANKINDIA": "Bank of India"})) == 1

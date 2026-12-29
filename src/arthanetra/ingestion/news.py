@@ -41,7 +41,8 @@ SHORT = {
 SKIP = {"BSE", "SAIL", "TRENT", "ITC"}
 _NOISE = re.compile(
     r"(?i)\b(shares?|stocks?|target price|price target|buy|sell|hold|sensex|nifty|multibagger|dividend stocks?|rally|"
-    r"rallies|brokerages?|jefferies|goldman|upgrades?|downgrades?|intraday|options?|futures|52[- ]week|horoscope|"
+    r"rallies|spikes?|jumps?|surges?|tumbles?|"
+    r"trade spotlight|how should you trade|brokerages?|jefferies|goldman|upgrades?|downgrades?|intraday|options?|futures|52[- ]week|horoscope|"
     r"arrest(ed)?|murder|suicide|rape|cricket|ipl|coupons?|discount codes?|recharge plans?|live updates)\b"
 )
 TOPICS = {
@@ -52,6 +53,13 @@ TOPICS = {
     "regulation": r"sebi|rbi|trai|cci|court|tribunal|penalt\w+|fine[ds]?|tax|gst|usfda|fda|approv\w+",
     "people": r"appoint\w*|ceo|cfo|chairman|resign\w*|managing director",
 }
+
+
+# "Union Bank of India" and "Reserve Bank of India" are not news about Bank of India.
+_OTHER_BANK = r"(?<!union )(?<!central )(?<!state )(?<!reserve )"
+_SMALL = set(
+    "a after an and as at by for from has how in into is its of on or over says the to up what why will with".split()
+)
 
 
 def search_name(symbol: str, name: str) -> str:
@@ -81,7 +89,7 @@ def read(text: str, names: dict[str, str]) -> list[dict[str, str]]:
         raise FetchError(f"the news index said: {text.strip()[:120] or 'nothing'}")
     for item in json.loads(text, strict=False).get("articles", []):
         title, url = _tidy(str(item.get("title", ""))), str(item.get("url", ""))
-        about = [s for s, n in names.items() if re.search(rf"(?<!\w){re.escape(n)}(?!\w)", title, re.I)]
+        about = [s for s, n in names.items() if re.search(rf"{_OTHER_BANK}(?<!\w){re.escape(n)}(?!\w)", title, re.I)]
         if len(about) != 1 or _NOISE.search(title) or urlsplit(url).scheme != "https" or len(title) < 25:
             continue
         try:
@@ -118,17 +126,28 @@ def fetch(fetcher: Fetcher, companies: list[dict[str, str]], days: int = 7) -> t
     return rows, problems
 
 
+def _story(row: dict[str, str]) -> set[str]:
+    """The words that tell one story from another."""
+    return set(key_of(row["title"].lower().replace("cyber security", "cybersecurity")).split()) - _SMALL
+
+
+def _same(a: set[str], b: set[str]) -> bool:
+    return len(a & b) * 2 >= min(len(a), len(b))
+
+
 def merge(old: list[dict[str, str]], new: list[dict[str, str]], today: date) -> list[dict[str, str]]:
     """Newest first, one row for each story, a few for each company, nothing older than 90 days."""
-    kept, seen, count = [], set(), {}
+    kept: list[dict[str, str]] = []
+    stories: dict[str, list[set[str]]] = {}
     for row in sorted([*old, *new], key=lambda r: (r["published_on"], r["title"]), reverse=True):
-        story = (row["symbol"], " ".join(key_of(row["title"]).split()[:7]))
-        if story in seen or row["published_on"] < (today - timedelta(days=KEEP_DAYS)).isoformat():
+        words, told = _story(row), stories.setdefault(row["symbol"], [])
+        if _NOISE.search(row["title"]) or any(_same(words, other) for other in told):
             continue
-        if count.get(row["symbol"], 0) >= PER_COMPANY:
+        if row["published_on"] < (today - timedelta(days=KEEP_DAYS)).isoformat():
             continue
-        seen.add(story)
-        count[row["symbol"]] = count.get(row["symbol"], 0) + 1
+        if len(told) >= PER_COMPANY:
+            continue
+        told.append(words)
         kept.append({c: row[c] for c in COLUMNS})
     return sorted(kept, key=lambda r: (r["symbol"], r["published_on"], r["title"]))
 

@@ -52,7 +52,7 @@ edition leaves out `data/private`, see the [README](../README.md).
 | Sector placements | 3,073 of 3,991 rest on a word in the company name or on main business and wait for review. Some will be wrong. A further 2,355 listed companies fit no sector yet |
 | Sector-specific measures | Oil, vehicle makers and aviation have some. Most new sectors have only revenue, growth, profit and margin |
 | Unlisted companies | Only those named by the TRAI, RBI and ports sources or added by hand. There is no open register to read them from |
-| Developments | 12 hand-checked events. The daily job also asks the open GDELT index for headlines. It is slow and often refuses, so days can pass without any |
+| Developments | 12 hand-checked events. The daily job also asks the open GDELT index for headlines. It is often busy, so some companies are missed on some days. Headlines are not checked by hand |
 | Meaning-based search | A local method works and was measured. MiniLM with FAISS is written but has not been run |
 | Local chat model | The checks around it are tested with a stand-in. No real model was run |
 | Docker | The files are written but the image has not been built |
