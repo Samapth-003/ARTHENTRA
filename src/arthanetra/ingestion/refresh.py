@@ -13,11 +13,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..db import audit, utcnow
-from ..forecasting.service import save_issued, score_issued, study
-from ..models import Document, IndustryNode, Source
-from . import exchange, ports, trai
+from ..forecasting.service import evaluate, forecast_measures, save_issued, score_issued, study
+from ..models import Document, IndustryNode, Listing, Source
+from . import exchange, filings, news, ports, trai, trai_finance
 from .fetch import Fetcher
-from .loader import ensure_registered_sources, refresh_known_from, store_ports, store_trai
+from .importer import read_csv_text
+from .loader import ensure_registered_sources, queue_review, refresh_known_from, store_agr, store_ports, store_trai
 from .sectors import place_companies
 
 
@@ -70,6 +71,62 @@ def refresh_trai(session: Session, fetcher: Fetcher, limit: int = 3) -> dict:
     }
 
 
+def refresh_agr(session: Session, fetcher: Fetcher, limit: int = 2) -> dict:
+    listed = [
+        p for p in trai.parse_listing(fetcher.get(trai_finance.LISTING_URL).text) if "yearly" not in p.title.lower()
+    ]
+    if not listed:
+        raise ValueError("the list of performance reports no longer matches the parser")
+    known = _known(session, "trai-performance")
+    added = 0
+    for item in sorted(listed, key=lambda p: p.period_end, reverse=True)[:limit]:
+        if item.url in known:
+            continue
+        file = fetcher.get(item.url)
+        table = trai_finance.extract(file.path, item.period_end)
+        for problem in table.problems:
+            queue_review(session, "trai-performance", item.title, problem)
+        if table.cells:
+            added += store_agr(
+                session,
+                url=item.url,
+                title=item.title,
+                period_end=item.period_end,
+                published=item.published,
+                checksum=file.checksum,
+                cells=[(c.entity_id, c.period_end, c.value, c.raw, c.page) for c in table.cells],
+            )
+    return {"listed": len(listed), "observations_added": added, "newest_period": str(max(p.period_end for p in listed))}
+
+
+def refresh_filings(session: Session, fetcher: Fetcher, limit: int = 0) -> dict:
+    """New results that the sister application has read since this copy was made."""
+    tables = {}
+    for name, path in filings.FILES.items():
+        rows = read_csv_text(fetcher.get(f"{filings.BASE}/{path}").text)
+        if not rows:
+            raise ValueError(f"{path} is empty")
+        tables[name] = filings.trim(name, rows)
+    result = filings.store(session, tables)
+    if result["observations"]:
+        place_companies(session)
+    return {
+        "listed": len(tables["reports"]),
+        "observations_added": result["observations"],
+        "newest_period": max(r["period_end"] for r in tables["reports"]),
+        "problems": result["errors"],
+    }
+
+
+def refresh_news(session: Session, fetcher: Fetcher, limit: int = 0) -> dict:
+    """Headlines of the past week about the companies whose results we follow."""
+    companies = read_csv_text(fetcher.get(f"{filings.BASE}/{filings.FILES['companies']}").text)
+    symbols = dict(session.execute(select(Listing.symbol, Listing.entity_id).where(Listing.exchange == "NSE")).all())
+    rows, problems = news.fetch(fetcher, companies)
+    rows = news.merge([], rows, utcnow().date())
+    return {"listed": len(rows), "observations_added": news.store(session, rows, symbols), "problems": problems}
+
+
 def parse_ports_listing(page: str) -> list[tuple[str, str]]:
     """(title, page address) for major-port cargo reports in English."""
     out = {}
@@ -91,6 +148,15 @@ def pdf_created_on(content: bytes) -> date | None:
         return None
 
 
+def port_report_link(page: str) -> str | None:
+    """The report on major ports among the files of one release."""
+    for link in re.findall(r'href="([^"]+\.pdf)"', page):
+        name = link.lower()
+        if re.search("cargo|port", name.split("/")[-1]) and "non-major" not in name and "captive" not in name:
+            return urljoin("https://shipmin.gov.in/", link)
+    return None
+
+
 def refresh_ports(session: Session, fetcher: Fetcher, limit: int = 3) -> dict:
     entries = []
     for title, address in parse_ports_listing(fetcher.get(ports.LISTING_URL).text):
@@ -102,19 +168,14 @@ def refresh_ports(session: Session, fetcher: Fetcher, limit: int = 3) -> dict:
     known = _known(session, "shipmin-major")
     added = 0
     for period, title, address in sorted(entries, reverse=True)[:limit]:
-        links = [
-            urljoin("https://shipmin.gov.in/", link)
-            for link in re.findall(r'href="([^"]+\.pdf)"', fetcher.get(address).text)
-            if re.search("cargo|port", link.split("/")[-1], re.I)
-        ]
-        links = [x for x in links if "non-major" not in x.lower() and "captive" not in x.lower()]
-        if not links or links[0] in known:
+        link = port_report_link(fetcher.get(address).text)
+        if link is None or link in known:
             continue
-        file = fetcher.get(links[0])
+        file = fetcher.get(link)
         result = ports.extract(file.path, period)
         added += store_ports(
             session,
-            url=links[0],
+            url=link,
             title=title,
             period_end=period,
             created=pdf_created_on(file.content),
@@ -142,7 +203,14 @@ def refresh_exchange(session: Session, fetcher: Fetcher, limit: int = 0) -> dict
 
 # NSE's terms forbid automated collection without permission, so this runs only when it is asked for by name.
 ON_REQUEST = {"nse-issuers"}
-ADAPTERS = {"trai-tsd": refresh_trai, "shipmin-major": refresh_ports, "nse-issuers": refresh_exchange}
+ADAPTERS = {
+    "trai-tsd": refresh_trai,
+    "trai-performance": refresh_agr,
+    "shipmin-major": refresh_ports,
+    filings.SOURCE_ID: refresh_filings,
+    news.SOURCE_ID: refresh_news,
+    "nse-issuers": refresh_exchange,
+}
 
 
 def refresh(session: Session, only: list[str] | None = None, fetcher: Fetcher | None = None) -> dict:
@@ -173,11 +241,12 @@ def refresh(session: Session, only: list[str] | None = None, fetcher: Fetcher | 
     return results
 
 
-def issue_all(session: Session) -> int:
-    """Store a forecast for every group that can support one."""
+def issue_all(session: Session, fresh: bool = False) -> int:
+    """Store a forecast for every group that can support one. ``fresh`` skips the saved studies."""
     issued = 0
     for code in session.scalars(select(IndustryNode.code).where(IndustryNode.scheme == "research")).all():
-        result = study(session, code)
-        if result["status"] == "ok":
-            issued += save_issued(session, result)
+        for metric in forecast_measures(session, code):
+            result = (evaluate if fresh else study)(session, code, metric=metric)
+            if result["status"] == "ok":
+                issued += save_issued(session, result)
     return issued

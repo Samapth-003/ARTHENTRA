@@ -223,7 +223,7 @@ def ask(session: Session, question: str, *, industry: str | None = None, as_of: 
     if re.search(
         r"\b(forecast|predict|projection|projected|next (month|quarter|year)|will lead|may lead|expected)\b", text
     ):
-        _forecast(session, code, named, as_of, answer)
+        _forecast(session, code, named, as_of, text, answer)
     elif re.search(r"\b(management|ceo|chairman|said|say|commentary|guidance|statement)\b", text):
         _statements(session, code, named, as_of, answer)
     elif re.search(
@@ -383,11 +383,11 @@ def _years(session, code, metric, named, years, as_of, text, answer: _Answer) ->
         answer.allow(note)
 
 
-def _forecast(session, code, named, as_of, answer: _Answer) -> None:
-    from ..forecasting.service import study
+def _forecast(session, code, named, as_of, text, answer: _Answer) -> None:
+    from ..forecasting.service import forecast_measures, study
     from .report import withheld_lines
 
-    result = study(session, code, as_of)
+    result = study(session, code, as_of, _metric(text, forecast_measures(session, code)))
     if result["status"] == "unavailable":
         answer.lines.append(result["reason"])
         return
@@ -459,7 +459,7 @@ def _passages(session, question, code, named, as_of, answer: _Answer) -> None:
     wanted = set(retrieval.tokens(question))
     for e in found:
         # Weak overlap is not evidence for the question that was asked.
-        if len(wanted & set(retrieval.tokens(e.text))) * 2 < len(wanted):
+        if len(wanted & set(retrieval.tokens(e.text))) * 2 <= len(wanted):
             continue
         mark = answer.cite(e.title, e.url, e.locator, e.published_on)
         answer.lines.append(f"- {e.text} {mark}")

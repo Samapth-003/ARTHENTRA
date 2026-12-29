@@ -22,6 +22,8 @@ ALLOWED_HOSTS = {
     "nsearchives.nseindia.com",
     "niftyindices.com",
     "www.niftyindices.com",
+    "api.gdeltproject.org",  # an open index of news headlines, see news.py
+    "raw.githubusercontent.com",  # only the results lists of the sister application, see filings.py
 }
 RETRY_STATUS = {429, 500, 502, 503, 504}
 MAX_BYTES = 60 * 1024 * 1024

@@ -128,8 +128,15 @@ def choices(session: Session, code: str, as_of: date | datetime | None = None) -
             first, _ = _start(usable)
             order = sorted(usable, key=lambda m: (m == first, max(usable[m]), m), reverse=True)
             found[key] = {m: usable[m] for m in order}
-    # The main measure first, unless another one has a longer record.
-    return dict(sorted(found.items(), key=lambda kv: (-max(map(len, kv[1].values())), kv[0] != profile.headline)))
+    # The main measure first, then the longest record. One that few companies have never opens a page.
+    companies = {key: max(max(years.values()) for years in months.values()) for key, months in found.items()}
+    most = max(companies.values(), default=0)
+    return dict(
+        sorted(
+            found.items(),
+            key=lambda kv: (companies[kv[0]] * 2 < most, kv[0] != profile.headline, -sum(map(len, kv[1].values()))),
+        )
+    )
 
 
 def compare_years(

@@ -26,10 +26,12 @@ def timeline(
 ) -> list[dict]:
     """One row per real-world event. Repeat reports are grouped; the newest version is shown."""
     today = _day(as_of)
+    members = [p.entity.id for p in participants(session, code, as_of)]
     query = (
         select(Event)
         .where(
-            Event.node_code.in_(descendants(session, code)),
+            # An event is filed under one group, but its company can belong to several.
+            Event.node_code.in_(descendants(session, code)) | Event.entity_id.in_(members),
             Event.release_at <= iso_utc(as_cutoff(as_of)),
             Event.published_on >= today - timedelta(days=days),
         )

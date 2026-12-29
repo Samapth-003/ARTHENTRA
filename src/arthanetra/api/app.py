@@ -155,8 +155,8 @@ def industry_developments(
 
 
 @app.get("/v1/industries/{code}/forecast")
-def industry_forecast(code: str, db: Db, as_of: date | None = None) -> dict:
-    return forecasting.study(db, code, as_of)
+def industry_forecast(code: str, db: Db, as_of: date | None = None, metric: str | None = None) -> dict:
+    return forecasting.study(db, code, as_of, metric)
 
 
 @app.get("/v1/industries/{code}/report")

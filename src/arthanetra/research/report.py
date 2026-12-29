@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 
 from .. import __version__
 from ..catalogue.service import node, quote_policy
-from ..forecasting.service import study
+from ..forecasting.service import forecast_measures, study
 from ..metrics.compare import compare, composite
 from ..metrics.registry import get_registry
 from ..metrics.years import compare_years
@@ -56,6 +56,11 @@ def build(session: Session, code: str, peers: list[str] | None = None, as_of: da
         "statements": developments.statements(session, code, as_of, ids),
         "disagreements": developments.disagreements(session, code, as_of),
         "forecast": study(session, code, as_of),
+        "more_forecasts": [
+            result
+            for metric in list(forecast_measures(session, code))[1:]
+            if (result := study(session, code, as_of, metric))["status"] == "ok"
+        ],
         "coverage": developments.freshness(session, code, item.profile, as_of),
         "market_context": [
             {"entity_id": r["entity_id"], "name": r["name"], **quote_policy(session, r["entity_id"])}
@@ -253,7 +258,7 @@ def to_markdown(brief: dict) -> str:
         "",
         "## Operational forecast",
         "",
-        *forecast_lines(brief["forecast"]),
+        *all_forecast_lines(brief),
         "",
         "## Data coverage",
         "",
@@ -280,6 +285,13 @@ def withheld_lines(companies: list[dict]) -> list[str]:
     if len(held) <= 12:
         return [f"**{c['name']}:** {c['suppressed']}" for c in held]
     return [f"**{n} companies:** {reason}" for reason, n in Counter(c["suppressed"] for c in held).most_common()]
+
+
+def all_forecast_lines(brief: dict) -> list[str]:
+    lines = forecast_lines(brief["forecast"])
+    for forecast in brief["more_forecasts"]:
+        lines += [f"{forecast['metric']['label']}:", *forecast_lines(forecast)]
+    return lines
 
 
 def forecast_lines(forecast: dict) -> list[str]:
@@ -384,7 +396,7 @@ def to_pdf(brief: dict) -> bytes:
         for s in brief["statements"]
     ] or [Paragraph("None recorded.", body)]
     flow += section_head("Operational forecast")
-    flow += [Paragraph(text(line.lstrip("- ")), body) for line in forecast_lines(brief["forecast"])]
+    flow += [Paragraph(text(line.lstrip("- ")), body) for line in all_forecast_lines(brief)]
     flow += section_head("Data coverage")
     flow.append(
         grid(

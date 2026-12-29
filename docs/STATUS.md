@@ -27,6 +27,11 @@ edition leaves out `data/private`, see the [README](../README.md).
 | Dark theme on every page, with chart colours checked for colour-blind readers | Browser on desktop and phone widths |
 | Listed companies page with search, sector and board filters | Tests and browser |
 | SQLite and PostgreSQL 16 | The same figures from both |
+| Results of 91 large companies from their exchange filings, with a link and page for each | Loaded from the figures that the separate Arthanetra app read from the filings. Not re-read from each PDF here |
+| Operator revenue from 44 TRAI quarterly reports. A row counts only if its printed change matches its amounts | Tests |
+| Daily collection of new data | Newest TRAI, revenue and ports releases were removed and collected again with the same result |
+| First start: about 12 seconds for the public edition and 35 to 40 for the full one (30 and 65 before the checks were saved) | Timed |
+| 15 visitors at once on 4 processors, browsers included | 120 page loads, no error, half within about 8 seconds. One visitor waits 1 to 2 seconds |
 | Clean install on Linux | Run from the source ZIP |
 | Windows, with Python 3.11 and 3.13 | All tests and the installing part of `run.ps1` run on GitHub's Windows computers |
 | Pages stay on the last full quarter while the first companies report a new one | Tests with an invented December 2026 figure |
@@ -38,20 +43,20 @@ edition leaves out `data/private`, see the [README](../README.md).
 | Feature | What is missing |
 |---|---|
 | PSU banks | Deposits, advances and growth for all 12. Bad-loan and capital ratios for only 3, so no combined score |
-| Hospitals, food, real estate | Mostly one or two quarters, largely from press reports, so no forecasts |
+| Hospitals, food, real estate | Mostly one or two quarters, more for the few large companies with filings, so no forecasts |
 | Telecom finance | ARPU for Jio, Airtel and Vi only. No margins, network spending or service quality |
-| Management statements | Two attributed quotations |
-| The 60 sectors | 1,138 companies have figures, for one quarter (September 2026), mostly from one press digest that was not checked against each company's filing. Smaller companies have none |
+| Management statements | 40 quotations, 38 of them from annual reports of large companies. Few or none for other companies |
+| The 60 sectors | 1,138 companies have figures, mostly for one quarter (September 2026) from one press digest. For the 91 largest the filing is used instead. Smaller companies have none |
 | Large companies without a figure | One results page (11 November) could not be read. Among the 500 largest, 26 have no figure, including Tata Motors (commercial vehicles), Indian Hotels, Adani Energy Solutions, Gujarat Gas and Hindustan Copper |
 | Rounded figures | ICICI Bank, Kotak Mahindra Bank, Karur Vysya Bank, Tata Power, Power Grid and Siemens Energy come from a broker summary rounded to ₹100 crore |
-| Sector placements | 3,164 of 4,024 rest on a word in the company name or on main business and wait for review. Some will be wrong. A further 2,341 listed companies fit no sector yet |
+| Sector placements | 3,073 of 3,991 rest on a word in the company name or on main business and wait for review. Some will be wrong. A further 2,355 listed companies fit no sector yet |
 | Sector-specific measures | Oil, vehicle makers and aviation have some. Most new sectors have only revenue, growth, profit and margin |
 | Unlisted companies | Only those named by the TRAI, RBI and ports sources or added by hand. There is no open register to read them from |
-| Developments | 12 hand-checked events. There is no automatic news feed |
+| Developments | 12 hand-checked events. The daily job also asks the open GDELT index for headlines. It is slow and often refuses, so days can pass without any |
 | Meaning-based search | A local method works and was measured. MiniLM with FAISS is written but has not been run |
 | Local chat model | The checks around it are tested with a stand-in. No real model was run |
 | Docker | The files are written but the image has not been built |
-| Year-to-year revenue | One pair of quarters only: July to September 2025 and 2026. The 2025 figure is worked out from the 2026 figure and the growth rate in the same source, so it can differ slightly from the filing. Publishers also count revenue differently: UltraTech is 1.2% below its published 2025 figure. Net profit has no earlier year |
+| Year-to-year revenue | For most companies one pair of quarters only: July to September 2025 and 2026. The 2025 figure is worked out from the 2026 figure and the growth rate in the same source, so it can differ slightly from the filing. Publishers also count revenue differently: UltraTech is 1.2% below its published 2025 figure. Net profit has an earlier year only for companies with filings |
 | Unusual changes | 41 companies with a fall of more than 50% or a rise of more than 100% are marked and left out of sector totals. Some are real, some follow a demerger, as with India Glycols |
 
 ## Blocked
@@ -59,7 +64,9 @@ edition leaves out `data/private`, see the [README](../README.md).
 | Feature | Why | What unblocks it |
 |---|---|---|
 | BSE's own issuer file | BSE offers no open file. The AMFI list fills the gap but does not state the board or industry | Download it from BSE and use `import-exchange` |
-| Automatic company filings | NSE and Screener terms forbid automated collection; BSE refuses it | A licensed data feed |
+| Collecting filings for more companies | NSE and Screener terms forbid automated collection; BSE refuses it. The 91 companies come from the Arthanetra app. No written permission or refusal for reusing single figures was found | A licensed data feed |
+| Company forecasts | They need 20 quarters. The longest filing record has 13 | More filings, or a year or more of daily collection |
+| Fuel sales history | The oil ministry asks for registration to download it | Download it and import it |
 | Market prices | Needs a licensed feed | Pages say “No direct listed quote” or “Listing not verified yet” |
 | Testing whether news improves forecasts | Needs about 200 dated events | More history |
 | ARTHANETRA Core connection | Core was not available | See the adapter in [ARCHITECTURE.md](ARCHITECTURE.md) |

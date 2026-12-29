@@ -19,3 +19,9 @@
     TRAI began publishing consumer mobile separately from M2M in the November 2026 report,
     which gives October and November 2026 only. Earlier reports combine the two.
   evidence_url: https://www.trai.gov.in/sites/default/files/2026-12/Report_TSD_24122026.pdf
+- metric: access_agr
+  entity: reliance-jio
+  first_period: 2017-09-30
+  reason: >-
+    Jio began charging customers in 2017. Before that quarter its reported revenue was close to zero or negative.
+  evidence_url: https://www.trai.gov.in/release-publication/reports/performance-indicators-reports

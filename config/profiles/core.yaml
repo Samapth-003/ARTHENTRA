@@ -18,7 +18,10 @@ profiles:
       m2m_subscribers: {label: M2M connections, unit: subscriptions, frequency: monthly, direction: neutral, additive: true, min_base: 100000, note: Reported apart from people using phones.}
       active_share: {label: Active share of connections at peak, unit: percent, frequency: monthly, direction: higher, is_ratio: true, max_valid: 100, note: "Peak-day VLR as a share of the reported base. Inbound roamers can push it above 100%."}
       arpu: {label: Revenue per user per month, unit: inr, frequency: quarterly, direction: higher, comparable: false, note: "Each operator defines ARPU its own way (for example Vodafone Idea reports a blended figure), so no leader is named."}
+      access_agr: {label: Adjusted gross revenue from access services, unit: inr_crore, frequency: quarterly, direction: higher, additive: true, min_base: 100, note: "Mainly mobile revenue in India, as reported to the regulator. The licence rules behind it changed in October 2021."}
     forecast: {metric: wireless_mobile_incl_m2m, frequency: monthly, horizons: [1, 3], min_history: 36, season: 12}
+    more_forecasts:
+      - {metric: access_agr, frequency: quarterly, horizons: [1, 4], min_history: 20, season: 4}
   telecom_broadband:
     name: Fixed broadband
     nodes: [telecom.fixed_broadband]

@@ -71,7 +71,7 @@ def test_annual_revenue_is_not_shown_as_a_quarter(db):
 @needs_private
 def test_worked_out_figures_match_separately_published_ones(db):
     """Revenue for July to September 2025 as the companies published it at the time."""
-    published = {"Tata Consultancy Services": 65799, "Adani Enterprises": 21844}
+    published = {"Tata Consultancy Services": 65799, "Adani Enterprises": Decimal("21248.51")}
     rows = {
         r["name"]: r
         for code in ("sector.information_technology", "sector.distributors")
@@ -90,6 +90,14 @@ def test_every_sector_can_be_compared_and_unusual_changes_stay_out(db):
     glycols = next(r for r in chemicals["rows"] if "India Glycols" in r["name"])
     assert "Unusually large" in glycols["note"]
     assert chemicals["total"]["left_out"] >= 1
+
+
+def test_a_measure_that_few_companies_have_never_opens_the_page(db):
+    from arthanetra.metrics.years import choices
+
+    assert next(iter(choices(db, "telecom.mobile_access"))) == "wireless_mobile_incl_m2m"
+    for code in ("sector.information_technology", "sector.pharma"):
+        assert next(iter(choices(db, code))) == "revenue"
 
 
 def test_ask_compares_two_years(db):

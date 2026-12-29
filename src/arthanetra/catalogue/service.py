@@ -117,8 +117,8 @@ def node(session: Session, code: str) -> IndustryNode | None:
 def descendants(session: Session, code: str) -> list[str]:
     """The node and everything below it, official or research."""
     children: dict[str | None, list[str]] = {}
-    for item in session.scalars(select(IndustryNode)):
-        children.setdefault(item.parent_code, []).append(item.code)
+    for item, parent in session.execute(select(IndustryNode.code, IndustryNode.parent_code)):
+        children.setdefault(parent, []).append(item)
     out, stack = [], [code]
     while stack:
         current = stack.pop()

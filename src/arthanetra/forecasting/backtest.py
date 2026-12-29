@@ -15,6 +15,8 @@ from ..timeutil import add_months, end_of_day_ist, iso_utc, months_between
 from . import models as m
 
 STEP = {"monthly": 1, "quarterly": 3, "annual": 12}
+# Shortest history a past forecast may start from: two years of months or three years of quarters.
+FIRST_HISTORY = {"monthly": 24, "quarterly": 12, "annual": 8}
 MODELS = ("last_value", "seasonal_naive", "smoothing", "ridge", "pooled_ridge", "boosting")
 Vintages = dict[str, dict[date, list[tuple[datetime, float]]]]
 
@@ -101,11 +103,12 @@ def rolling_origin(
     horizons: tuple[int, ...],
     season: int,
     seasonal: bool,
-    min_history: int = 24,
+    min_history: int | None = None,
     hold_out: bool = False,
     wanted=MODELS,
 ) -> list[Result]:
     step = STEP[frequency]
+    min_history = min_history or FIRST_HISTORY[frequency]
     cutoffs = sorted({r for series in vintages.values() for items in series.values() for r, _ in items})
     results: list[Result] = []
     seen: set[tuple[str, date]] = set()

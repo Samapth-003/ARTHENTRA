@@ -16,7 +16,7 @@ from ..catalogue.service import key_of, save_peer_set
 from ..db import audit, utcnow
 from ..models import Alias, AuditEntry, Entity, Membership, Observation, Passage, ReviewItem, Source
 from ..settings import ROOT, get_settings
-from . import ports, rbi, sectors, trai
+from . import filings, news, ports, rbi, sectors, trai, trai_finance
 from .importer import (
     PackImporter,
     ensure_document,
@@ -31,6 +31,29 @@ SOURCES = {
         url=trai.LISTING_URL,
         kind="regulator",
         cadence_days=31,
+    ),
+    "trai-performance": dict(
+        name="TRAI quarterly performance indicators",
+        publisher="Telecom Regulatory Authority of India",
+        url=trai_finance.LISTING_URL,
+        kind="regulator",
+        cadence_days=92,
+    ),
+    filings.SOURCE_ID: dict(
+        name="Company results filed with the exchange",
+        publisher="The companies, as read by the Arthanetra application",
+        url="https://github.com/Samapth-003/Arthanetra/tree/main/data/starter",
+        kind="issuer",
+        cadence_days=92,
+        licence_note="Figures only, each with a link to its filing. The filings are not copied.",
+    ),
+    news.SOURCE_ID: dict(
+        name="GDELT news index",
+        publisher="The GDELT Project",
+        url="https://www.gdeltproject.org",
+        kind="press",
+        cadence_days=7,
+        licence_note="Open index, credited to the GDELT Project. Headline, site and link only.",
     ),
     "shipmin-major": dict(
         name="Monthly cargo at major ports",
@@ -69,9 +92,8 @@ PORT_RULE = (
 def ensure_registered_sources(session: Session) -> None:
     for source_id, values in SOURCES.items():
         if session.get(Source, source_id) is None:
-            session.add(
-                Source(id=source_id, licence_note="Government publication; figures cited with a link.", **values)
-            )
+            note = {"licence_note": "Government publication; figures cited with a link."}
+            session.add(Source(id=source_id, **note | values))
     session.flush()
 
 
@@ -177,6 +199,40 @@ def store_trai(
     if new:
         _passages(session, document, rows, period_end)
     return count
+
+
+def store_agr(session: Session, *, url, title, period_end, published, checksum, cells, retrieved=None) -> int:
+    """Operator revenue from one quarterly TRAI report. Cells are (entity, period, crore, printed, page)."""
+    document, _ = ensure_document(
+        session,
+        session.get(Source, "trai-performance"),
+        title=title,
+        url=url,
+        published=published,
+        origin="parsed",
+        period_end=period_end,
+        checksum=checksum,
+        retrieved_at=retrieved,
+    )
+    return store_observations(
+        session,
+        document,
+        [
+            dict(
+                entity_id=entity_id,
+                metric="access_agr",
+                geography="All India",
+                frequency="quarterly",
+                period_end=end,
+                value=value,
+                unit="inr_crore",
+                raw_value=raw,
+                raw_unit="crore",
+                locator=f"page {page}",
+            )
+            for entity_id, end, value, raw, page in cells
+        ],
+    )
 
 
 def _bridge(session: Session, rows: list[dict], url: str) -> list[dict]:
@@ -434,10 +490,11 @@ def load_snapshot(session: Session) -> dict:
             cells[row["url"]].append(row)
         documents = sorted(_read(data / f"extracted/{name}_documents.csv"), key=lambda d: d["period_end"])
         counts[name] = sum(store(session, d, cells[d["url"]], problems[d["url"]], retrieved) for d in documents)
+    counts["trai_agr"] = _snapshot_agr(session, data / "extracted", retrieved)
     problems_found = _snapshot_private(session, data / "private", retrieved, counts)
     refresh_known_from(session)
     now = utcnow()
-    counts_by_source = ("trai-tsd", "shipmin-major", "rbi-trend-progress", "nse-issuers")
+    counts_by_source = (*SOURCES,)
     for source_id in counts_by_source:
         source = session.get(Source, source_id)
         source.last_success_at = source.last_success_at or retrieved
@@ -474,12 +531,40 @@ def _snapshot_private(session: Session, folder: Path, retrieved: datetime, count
     if (path := lists / "NSE_total_market_industries.csv").exists():
         text = path.read_text(encoding="utf-8-sig")
         exchange.import_industries(session, text, "NSE", exchange.NSE_INDUSTRY_FILE, retrieved)
+    lists = get_settings().data_dir / "extracted/filings"
+    tables = {name: _read(lists / f"{name}.csv") for name in filings.FILES}
+    result = filings.store(session, tables, retrieved)  # after the exchange lists, so that symbols settle the names
+    counts[filings.SOURCE_ID] = result["observations"]
+    problems += result["errors"]
+    counts["statements"] = filings.store_statements(session, _read(lists / "statements.csv"), result["entities"])
     sectors.place_companies(session, retrieved)
+    counts["news"] = news.store(session, _read(lists.parent / "news.csv"), result["entities"])
     for path in sorted((folder / "results").glob("*.csv")):
         result = sectors.import_results(session, _read(path), date.fromisoformat(path.stem), retrieved)
         counts["results"] = counts.get("results", 0) + result["observations"]
         problems += result["errors"]
     return problems
+
+
+def _snapshot_agr(session: Session, folder: Path, retrieved: datetime) -> int:
+    cells = defaultdict(list)
+    for r in _read(folder / "trai_agr_cells.csv"):
+        cells[r["url"]].append(
+            (r["entity_id"], date.fromisoformat(r["period_end"]), Decimal(r["value"]), r["raw"], int(r["page"]))
+        )
+    return sum(
+        store_agr(
+            session,
+            url=d["url"],
+            title=d["title"],
+            period_end=date.fromisoformat(d["period_end"]),
+            published=date.fromisoformat(d["published"]),
+            checksum=d["checksum"],
+            cells=cells[d["url"]],
+            retrieved=retrieved,
+        )
+        for d in sorted(_read(folder / "trai_agr_documents.csv"), key=lambda d: d["published"])
+    )
 
 
 def _snapshot_trai(session, document, cells, problems, retrieved) -> int:

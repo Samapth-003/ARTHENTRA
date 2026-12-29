@@ -55,7 +55,8 @@ class Profile:
     scope_note: str = ""
     default_peers: tuple[str, ...] = ()
     composite: dict | None = None
-    forecast: ForecastSpec | None = None
+    forecast: ForecastSpec | None = None  # the first one, shown by default
+    forecasts: tuple[ForecastSpec, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -94,9 +95,14 @@ def _profile(key: str, raw: dict) -> Profile:
         metrics[name] = Metric(key=name, **spec)
     if raw["headline"] not in metrics:
         raise ValueError(f"{key}: headline metric {raw['headline']!r} is not defined")
-    forecast = raw.get("forecast")
-    if forecast and forecast["metric"] not in metrics:
-        raise ValueError(f"{key}: forecast metric {forecast['metric']!r} is not defined")
+    forecasts = tuple(
+        ForecastSpec(**{**item, "horizons": tuple(item["horizons"])})
+        for item in (raw.get("forecast"), *raw.get("more_forecasts", ()))
+        if item
+    )
+    for item in forecasts:
+        if item.metric not in metrics:
+            raise ValueError(f"{key}: forecast metric {item.metric!r} is not defined")
     return Profile(
         key=key,
         name=raw["name"],
@@ -109,7 +115,8 @@ def _profile(key: str, raw: dict) -> Profile:
         scope_note=raw.get("scope_note", ""),
         default_peers=tuple(raw.get("default_peers", ())),
         composite=raw.get("composite"),
-        forecast=ForecastSpec(**{**forecast, "horizons": tuple(forecast["horizons"])}) if forecast else None,
+        forecast=forecasts[0] if forecasts else None,
+        forecasts=forecasts,
     )
 
 

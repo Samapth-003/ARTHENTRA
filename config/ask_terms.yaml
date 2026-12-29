@@ -4,6 +4,7 @@ metrics:
   m2m_subscribers: [m2m, machine-to-machine, machine to machine]
   active_share: [active, vlr]
   arpu: [arpu, revenue per user, average revenue per user]
+  access_agr: [agr, adjusted gross revenue, gross revenue, mobile revenue, access revenue]
   wireline_broadband_subscribers: [broadband subscribers, wireline broadband, broadband]
   deposits_yoy: [deposit growth]
   advances_yoy: [loan growth, advance growth, credit growth]

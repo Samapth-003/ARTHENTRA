@@ -129,6 +129,8 @@ def main(argv: list[str] | None = None) -> int:
     live = commands.add_parser("refresh", help="look for new official releases")
     live.add_argument("--source", action="append", help="only this source; may be repeated")
     live.add_argument("--every-hours", type=float, help="keep running and refresh on this interval")
+    commands.add_parser("collect", help="add new releases to data/extracted (used by the daily job on GitHub)")
+    commands.add_parser("save-checks", help="save the forecast checks in data/validation for a fast first start")
     load = commands.add_parser("import", help="import a folder or workbook made from data/templates")
     load.add_argument("path", type=Path)
     listed = commands.add_parser("import-exchange", help="import an NSE or BSE issuer CSV that you downloaded")
@@ -155,6 +157,18 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "serve":
         return serve(args.host, args.api_port, args.ui_port)
+    if args.command == "collect":
+        from .ingestion.collect import collect
+
+        results = collect(date.today())
+        for name, outcome in results.items():
+            print(f"{name}: {outcome}")
+        return 1 if all(r.startswith("failed") for r in results.values()) else 0
+    if args.command == "save-checks":
+        from .forecasting.saved import ship
+
+        print(f"Saved {ship()} forecast checks in data/validation.")
+        return 0
     setup()
     if args.command == "refresh":
         return _refresh(args)

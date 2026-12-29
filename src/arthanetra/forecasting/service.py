@@ -33,12 +33,12 @@ from .backtest import (
     known_history,
     longest_gap,
     predict_all,
-    rolling_origin,
     summary,
 )
+from .saved import rolling_origin
 
-VERSION = "2026.12-1"
-FINAL_PERIODS = {"monthly": 12, "quarterly": 4, "annual": 2}
+VERSION = "2026.12-2"
+FINAL_PERIODS = {"monthly": 12, "quarterly": 8, "annual": 2}
 MIN_IMPROVEMENT = 0.03  # an advanced method must cut the best simple method's error by 3%
 MIN_CHECKS = 12
 TEXT_MIN_EVENTS = 200
@@ -56,7 +56,16 @@ def _breaks(metric: str, ids: list[str]) -> dict[str, list[date]]:
     return {i: [b.first_period for b in get_registry().breaks_for(metric, i)] for i in ids}
 
 
-def study(session: Session, code: str, as_of: date | datetime | None = None) -> dict:
+def forecast_measures(session: Session, code: str) -> dict[str, str]:
+    """Measures that can be forecast for this group, the default first."""
+    item = node(session, code)
+    if item is None:
+        raise KeyError(f"unknown industry {code!r}")
+    profile = get_registry().profile(item.profile)
+    return {f.metric: profile.metrics[f.metric].label for f in profile.forecasts}
+
+
+def study(session: Session, code: str, as_of: date | datetime | None = None, metric: str | None = None) -> dict:
     """``evaluate`` with a disk cache keyed on the data, the code version and the cutoff."""
     stamp = session.execute(
         select(func.count(Observation.id), func.max(Observation.id), func.max(Observation.release_at))
@@ -71,6 +80,7 @@ def study(session: Session, code: str, as_of: date | datetime | None = None) -> 
                 VERSION,
                 __version__,
                 str(as_of),
+                metric,
                 names,
                 *stamp,
                 *(r.first_period for r in get_registry().breaks),
@@ -80,7 +90,7 @@ def study(session: Session, code: str, as_of: date | datetime | None = None) -> 
     path = settings.data_dir / "cache" / f"{code}-{key}.json"
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
-    result = evaluate(session, code, as_of)
+    result = evaluate(session, code, as_of, metric)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result), encoding="utf-8")
     _prune(path.parent)
@@ -94,13 +104,17 @@ def _prune(folder: Path, keep: int = 300) -> None:
         old.unlink(missing_ok=True)
 
 
-def evaluate(session: Session, code: str, as_of: date | datetime | None = None) -> dict:
+def evaluate(session: Session, code: str, as_of: date | datetime | None = None, metric: str | None = None) -> dict:
     """The full study for one industry: selection block, final block, suppression, forecasts."""
     item = node(session, code)
     if item is None:
         raise KeyError(f"unknown industry {code!r}")
     profile = get_registry().profile(item.profile)
-    spec = profile.forecast
+    spec = next((f for f in profile.forecasts if f.metric == metric), None if metric else profile.forecast)
+    if metric and spec is None:
+        raise ValueError(
+            f"{metric!r} has no forecast in this group; choose from {[f.metric for f in profile.forecasts]}"
+        )
     if spec is None:
         return {
             "status": "unavailable",
@@ -248,7 +262,7 @@ def _study(by_key, held_out, entity_id, h, final, first_final) -> dict:
         if late:
             finals[name] = table[name]["final"]["mae_percent"]
     blind = [r for r in held_out if r.entity_id == entity_id and r.horizon == h]
-    if blind:
+    if blind and "pooled_ridge" in table:
         table["pooled_ridge"]["company_held_out"] = summary([r for r in blind if r.target in final])
     baselines = [b for b in m.BASELINES if b in scores and b in finals]
     if not baselines or min(table[b]["selection"]["n"] for b in baselines) < MIN_CHECKS:

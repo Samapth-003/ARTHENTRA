@@ -33,6 +33,8 @@ Official data is bundled, so it works without internet access after the installa
 | Sector | Discovered | Evidence | Forecast |
 |---|---|---|---|
 | Mobile telecom | 8 operators and groups | TRAI monthly reports, Sep 2018 to Nov 2026, India and 22 areas | Jio, Vi, BSNL. Airtel withheld |
+| Telecom revenue | Jio, Airtel, Vi, BSNL, MTNL | TRAI quarterly reports, adjusted gross revenue, Dec 2014 to Sep 2026 | Airtel, Jio, BSNL. Vi and MTNL withheld |
+| Large listed companies | 91, across about 30 sectors | Their own exchange filings, mostly 4 to 7 quarters | Withheld: too little history |
 | Seaports | 12 major ports, plus docks, terminals and private ports | Ministry of Ports monthly cargo, Jul 2021 to Nov 2026 | All 12 major ports |
 | PSU banks | 12 | RBI tables, plus Sep 2026 quarter figures from the press | Withheld: too little history |
 | Healthcare, food, real estate | Leading companies | Sep 2026 quarter figures, mostly from the press | Withheld: too little history |
@@ -51,6 +53,7 @@ Run these after the first start. On Windows use `.venv\Scripts\python`, on Linux
 | Task | Command |
 |---|---|
 | Look for new official releases | `python -m arthanetra refresh` |
+| Add new releases to the bundled data (the daily GitHub job runs this) | `python -m arthanetra collect`, then `python -m arthanetra save-checks` |
 | Keep refreshing | `python -m arthanetra refresh --every-hours 24` |
 | Import your own companies or figures | `python -m arthanetra import data/templates/import-template.xlsx` |
 | Import an NSE or BSE issuer file | `python -m arthanetra import-exchange EQUITY_L.csv --exchange NSE --evidence-url https://...` |
@@ -77,8 +80,8 @@ corrections. The dashboard has no user accounts. Keep it on your own computer, o
 
 ## Public edition and full edition
 
-This repository holds the **public edition**: official telecom, ports, bank, oil, vehicle and aviation data, and a small
-set of cited company figures. Sectors without a company are left out of the menu.
+This repository holds the **public edition**: official telecom, ports, bank, oil, vehicle and aviation data, results
+of 91 large companies read from their exchange filings, and a small set of cited figures. Sectors without a company are left out of the menu.
 
 The full edition adds one folder, `data/private`: the NSE and BSE company lists and a table of press-reported results for
 the September 2026 quarter. It fills all 60 sectors. NSE's terms forbid automated collection and republishing without
@@ -90,8 +93,21 @@ A normal refresh never contacts NSE. `refresh --source nse-issuers` does, so use
 ## Put it online
 
 On [Streamlit Community Cloud](https://share.streamlit.io) choose **Create app**, pick this repository and branch `main`,
-and set the main file to `streamlit_app.py`. Under **Advanced settings** choose Python 3.13. The first start takes a
-minute or two. Visitors can read everything and save nothing. Leave the admin token unset there.
+and set the main file to `streamlit_app.py`. Under **Advanced settings** choose Python 3.13. Installing takes a
+minute or two, and loading the data about 10 seconds. Visitors can read everything and save nothing. Leave the admin token unset there.
+
+## New data every day
+
+`.github/workflows/new-data.yml` runs at 20:47 India time. It looks for new TRAI, ports, company-result and headline data,
+tests it, and saves it in `data/extracted`. A hosted site then loads it by itself. A source that fails changes nothing, and
+the job log says why. GitHub pauses such jobs after 60 days without any change in a repository; the Actions page has the
+button to turn it on again.
+
+## Many visitors
+
+Streamlit and SQLite are enough for a small public site: 15 people opening pages at the same moment on a 4-processor
+computer all got their page. For steady heavy use, run several copies against one PostgreSQL database: set `DATABASE_URL`,
+run `python -m arthanetra setup` once, and put a load balancer that keeps each visitor on one copy in front.
 
 ## Update to a newer version
 

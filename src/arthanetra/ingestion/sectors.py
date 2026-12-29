@@ -104,14 +104,18 @@ def place_companies(session: Session, seen_at: datetime | None = None) -> dict:
     report = {"verified": 0, "review": 0, "not_found": []}
     _short_names(session, index)
 
-    for item in config()["sectors"]:
+    claimed: set[str] = set()
+    for item in sorted(config()["sectors"], key=lambda i: bool(i.get("weak_words"))):
         code, fits, whole = item["code"], set(item.get("official", [])), set(item.get("all_of", []))
         chosen: dict[str, tuple[str, str]] = {}
 
         for group in item.get("groups", []):
             for entity_id, m in detailed[group].items():
                 if entity_id in names:
-                    chosen[entity_id] = (m.status, m.evidence)
+                    judged = _judge(official[entity_id], fits, node_names, "main business")
+                    # A group's own evidence stays, unless an official record can now settle an open placement.
+                    settled = m.status != "verified" and judged[0] == "verified"
+                    chosen[entity_id] = judged if settled else (m.status, m.evidence)
         for name in item.get("companies", []):
             entity_id = index.find(name)
             if entity_id is None:
@@ -122,8 +126,12 @@ def place_companies(session: Session, seen_at: datetime | None = None) -> dict:
             for entity_id, found in official.items():
                 if whole & set(found) and entity_id in names and entity_id in listed:
                     chosen.setdefault(entity_id, _judge(found, whole, node_names, "official industry"))
+        out = {index.find(name) for name in item.get("exclude", [])}
+        for entity_id in out & set(chosen):
+            del chosen[entity_id]
         words, never = _words(item.get("words")), _words(item.get("not_words"))
-        for entity_id in listed & set(names) - set(chosen):
+        taken = claimed if item.get("weak_words") else set()
+        for entity_id in (listed & set(names)) - set(chosen) - out - taken:
             found = official.get(entity_id)
             # An official industry that does not fit outweighs a word in the name.
             if (found and not fits & set(found)) or not (words and words.search(keys[entity_id])):
@@ -131,6 +139,10 @@ def place_companies(session: Session, seen_at: datetime | None = None) -> dict:
             if not (never and never.search(keys[entity_id])):
                 chosen[entity_id] = _judge(found or {}, fits, node_names, "company name")
 
+        claimed |= set(chosen)
+        # A placement by name that the list no longer makes is withdrawn.
+        for entity_id in [e for e, m in detailed[code].items() if e not in chosen and m.status != "verified"]:
+            session.delete(detailed[code].pop(entity_id))
         for entity_id, (status, evidence) in chosen.items():
             current = detailed[code].get(entity_id)
             if current:

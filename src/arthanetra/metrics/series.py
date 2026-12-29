@@ -78,7 +78,10 @@ def points(
         values[(item.entity_id, item.period_end)].append(item)
     out: dict[str, dict[date, Point]] = defaultdict(dict)
     for (entity_id, period), items in values.items():
-        o = items[-1]
+        # A filing or regulator outranks a press report, and a printed figure outranks one worked out.
+        o = max(
+            items, key=lambda i: (i.quality != "secondary", i.basis in {"reported", "corrected"}, i.release_at, i.id)
+        )
         out[entity_id][period] = Point(
             entity_id,
             period,

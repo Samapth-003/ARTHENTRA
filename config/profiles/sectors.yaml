@@ -5,12 +5,14 @@ profiles:
     name: Company results
     scope_note: &scope >-
       Whole-company results, including business outside this sector. A diversified company
-      looks large in each sector it belongs to. Most figures come from press reports of results.
+      looks large in each sector it belongs to. Figures come from company filings where we have them, otherwise from press reports of results.
     headline: revenue
     metrics: &results
       revenue: {label: Reported revenue, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100, mixed_scope: caveat}
       revenue_yoy: &growth {label: Revenue growth over a year, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, is_growth: true, mixed_scope: caveat, max_valid: 100}
       net_profit: {label: Net profit, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100, mixed_scope: caveat}
+      revenue_fy: {label: Reported revenue in the financial year, unit: inr_crore, frequency: annual, direction: higher, min_base: 100, mixed_scope: caveat}
+      net_profit_fy: {label: Net profit in the financial year, unit: inr_crore, frequency: annual, direction: higher, min_base: 100, mixed_scope: caveat}
       net_margin: {label: Net profit as a share of revenue, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, mixed_scope: caveat, max_valid: 100, note: "One-off gains and other income can push it up."}
     forecast: &quarterly {metric: revenue, frequency: quarterly, horizons: [1, 4], min_history: 20, season: 4}
   financial_results:
@@ -21,6 +23,9 @@ profiles:
     headline: net_profit
     metrics:
       net_profit: {label: Net profit, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100, mixed_scope: caveat}
+      net_profit_fy: {label: Net profit in the financial year, unit: inr_crore, frequency: annual, direction: higher, min_base: 100, mixed_scope: caveat}
+      gross_npa: {label: Gross NPA ratio, unit: percent, frequency: quarterly, direction: lower, is_ratio: true, mixed_scope: caveat}
+      net_npa: {label: Net NPA ratio, unit: percent, frequency: quarterly, direction: lower, is_ratio: true, mixed_scope: caveat}
       net_interest_income: {label: Net interest income, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100, mixed_scope: caveat}
       net_interest_income_yoy: {label: Net interest income growth over a year, unit: percent, frequency: quarterly, direction: higher, is_ratio: true, is_growth: true, mixed_scope: caveat, max_valid: 100}
       premium: {label: Premium income, unit: inr_crore, frequency: quarterly, direction: higher, min_base: 100, mixed_scope: caveat, comparable: false, note: "Insurers report gross, net or new-business premium, so no leader is named."}

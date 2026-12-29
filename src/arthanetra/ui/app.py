@@ -41,7 +41,7 @@ blockquote,blockquote p{color:#d9dee6!important;opacity:1!important} blockquote{
 </style>""")
 
 
-@st.cache_resource(show_spinner="Preparing the database. The first start can take a minute.")
+@st.cache_resource(show_spinner="Preparing the database. The first start can take up to a minute.")
 def _ready() -> bool:
     setup()
     return True
@@ -510,6 +510,35 @@ def _compare_companies(session, ctx):
             )
 
 
+def _stamp(session) -> tuple:
+    """Changes with any new figure, event, upload or correction, so that saved results are never stale."""
+    from sqlalchemy import func, select
+
+    from arthanetra.models import AuditEntry, Event, Observation
+
+    newest = [session.scalar(select(func.max(table.id))) for table in (Observation, Event, AuditEntry)]
+    return (*newest, date.today())
+
+
+@st.cache_data(ttl=3600, max_entries=60, show_spinner="Preparing the report.")
+def _brief(_session, code: str, peers: tuple | None, as_of, stamp: tuple) -> tuple[str, dict[str, bytes]]:
+    """One report and its files, shared by every visitor who asks for the same one."""
+    brief = report.build(_session, code, list(peers) if peers else None, as_of)
+    text = report.to_markdown(brief)
+    files = {
+        "pdf": report.to_pdf(brief),
+        "csv": report.to_csv(brief),
+        "md": text.encode(),
+        "zip": report.to_snapshot(brief),
+    }
+    return text, files
+
+
+@st.cache_data(ttl=3600, max_entries=4, show_spinner=False)
+def _sector_table(_session, stamp: tuple) -> list[dict]:
+    return catalogue_sectors.overview(_session)
+
+
 @st.cache_data(ttl=600)
 def _areas(_session, metric: str, ids: tuple) -> list[str]:
     from sqlalchemy import select
@@ -623,10 +652,16 @@ def _quotes(rows: list[dict]) -> None:
     if not rows:
         st.info("No attributed management statement is recorded for this selection.")
     for s in rows:
-        st.markdown(
-            f"> “{s['quote']}”\n>\n> {s['speaker']}, {s['role']}, {s['company']}, {s['said_on']} · [Source]({s['url']})"
-        )
-        st.caption(f"Guidance check: {s['check']['status']}. {s['check']['note']}")
+        who = [
+            s["speaker"],
+            s["role"],
+            s["company"] if s["company"] != s["speaker"] else "",
+            s["locator"],
+            s["said_on"],
+        ]
+        st.markdown(f"> “{s['quote']}”\n>\n> {', '.join(filter(None, who))} · [Source]({s['url']})")
+        if s["check"]["status"] != "no measurable target":
+            st.caption(f"Guidance check: {s['check']['status']}. {s['check']['note']}")
 
 
 def page_developments(session, ctx):
@@ -657,8 +692,10 @@ def page_developments(session, ctx):
 def page_forecast(session, ctx):
     st.title("Forecast")
     scope_line(ctx)
+    measures = forecasting.forecast_measures(session, ctx["code"])
+    wanted = st.selectbox("Measure", list(measures), format_func=measures.get) if len(measures) > 1 else None
     with st.spinner("Replaying past releases to test each method ..."):
-        study = forecasting.study(session, ctx["code"], ctx["as_of"])
+        study = forecasting.study(session, ctx["code"], ctx["as_of"], wanted)
     if study["status"] == "unavailable":
         st.info(study["reason"])
         return
@@ -896,7 +933,7 @@ def page_coverage(session, ctx):
                     "Main measure": s["headline"],
                     "Companies with it": s["with_headline_figure"],
                 }
-                for s in catalogue_sectors.overview(session)
+                for s in _sector_table(session, _stamp(session))
             ]
         ),
         hide_index=True,
@@ -960,26 +997,27 @@ def page_listed(session, ctx):
 def page_brief(session, ctx):
     st.title("Report")
     scope_line(ctx)
-    brief = report.build(session, ctx["code"], ctx["peers"], ctx["as_of"])
+    peers = tuple(ctx["peers"]) if ctx["peers"] else None
+    text, files = _brief(session, ctx["code"], peers, ctx["as_of"], _stamp(session))
     name = f"arthanetra-{ctx['code']}" + (f"-asof-{ctx['as_of']}" if ctx["as_of"] else "")
     cols = st.columns(4)
-    for col, (label, ext, render, mime) in zip(
+    for col, (label, ext, mime) in zip(
         cols,
         (
-            ("PDF brief", "pdf", report.to_pdf, "application/pdf"),
-            ("CSV figures", "csv", report.to_csv, "text/csv"),
-            ("Markdown", "md", lambda b: report.to_markdown(b).encode(), "text/markdown"),
-            ("Frozen snapshot", "zip", report.to_snapshot, "application/zip"),
+            ("PDF brief", "pdf", "application/pdf"),
+            ("CSV figures", "csv", "text/csv"),
+            ("Markdown", "md", "text/markdown"),
+            ("Frozen snapshot", "zip", "application/zip"),
         ),
         strict=True,
     ):
-        col.download_button(label, render(brief), f"{name}.{ext}", mime, icon=":material/download:", width="stretch")
+        col.download_button(label, files[ext], f"{name}.{ext}", mime, icon=":material/download:", width="stretch")
     st.caption(
         "The snapshot holds the data, the readable files and a checksum for each. The same data and date always "
         "produce the same file."
     )
     with st.container(border=True):
-        st.markdown(report.to_markdown(brief).replace("$", "\\$"))
+        st.markdown(text.replace("$", "\\$"))
 
 
 def page_admin(session, ctx):

@@ -6,6 +6,8 @@
 # all_of     official codes whose every member belongs here
 # words      words in a registered company name that suggest the sector (these wait for review)
 # companies  companies placed here by their main business
+# exclude    companies whose name suggests the sector but whose business is another one
+# weak_words the words are common everywhere, so they count only if no other sector claims the company
 #
 # A placement counts as verified only when an exchange file also states a consistent industry.
 # Short press names that only a symbol settles.
@@ -65,16 +67,18 @@ sectors:
   code: sector.healthcare
   groups: [health.hospitals, health.diagnostics, health.devices, health.biotech]
   profile: company_results
-  official: [IN0601]
+  official: [IN0601, IN0206]
   words: ['hospitals?', 'health ?care', 'medicare', 'diagnostics?', 'medical']
-  companies: [Apollo Hospitals Enterprise, Max Healthcare, Fortis Healthcare, Narayana Hrudayalaya, Aster DM Healthcare, Global Health, Krishna Institute of Medical Sciences, Rainbow Children's Medicare, Healthcare Global Enterprises, Yatharth Hospital & Trauma Care Services, Artemis Medicare, Indraprastha Medical Corporation, Jupiter Life Line Hospitals, Park Medi World, Dr. Agarwal's Health Care, Dr. Lal PathLabs, Metropolis Healthcare, Vijaya Diagnostic Centre, Thyrocare Technologies, Krsnaa Diagnostics, Vimta Labs, Poly Medicure, Laxmi Dental, Nephrocare Health Services, Tarsons Products, MedPlus Health Services, TTK Healthcare, Syngene International, Medi Assist, Jeena Sikho Lifecare]
+  companies: [Entero Healthcare Solutions, Apollo Hospitals Enterprise, Max Healthcare, Fortis Healthcare, Narayana Hrudayalaya, Aster DM Healthcare, Global Health, Krishna Institute of Medical Sciences, Rainbow Children's Medicare, Healthcare Global Enterprises, Yatharth Hospital & Trauma Care Services, Artemis Medicare, Indraprastha Medical Corporation, Jupiter Life Line Hospitals, Park Medi World, Dr. Agarwal's Health Care, Dr. Lal PathLabs, Metropolis Healthcare, Vijaya Diagnostic Centre, Thyrocare Technologies, Krsnaa Diagnostics, Vimta Labs, Poly Medicure, Laxmi Dental, Nephrocare Health Services, Tarsons Products, MedPlus Health Services, TTK Healthcare, Syngene International, Medi Assist, Jeena Sikho Lifecare]
+  exclude: [Procter & Gamble Hygiene and Health Care]
 - name: Pharmaceuticals
   code: sector.pharma
   groups: [health.pharma]
   profile: company_results
   official: [IN0601]
   words: ['pharma(ceuticals?)?', 'pharmachem', 'drugs?', 'remedies', 'life ?sciences?', 'biotech', 'laborator(y|ies)', 'labs', 'lifecare', 'formulations?']
-  companies: [Sun Pharmaceutical, Dr. Reddy's Laboratories, Cipla, Lupin, Aurobindo Pharma, Zydus Lifesciences, Torrent Pharmaceuticals, Alkem Laboratories, Mankind Pharma, Biocon, Glenmark Pharmaceuticals, Divi's Laboratories, Laurus Labs, Ipca Laboratories, Ajanta Pharma, Alembic Pharmaceuticals, Gland Pharma, Emcure Pharmaceuticals, Natco Pharma, Jubilant Pharmova, Piramal Pharma, Granules India, Abbott India, Pfizer, GlaxoSmithKline Pharmaceuticals, Sanofi India, Sanofi Consumer Healthcare India, AstraZeneca Pharma India, Procter & Gamble Health, Eris Lifesciences, Akums Drugs & Pharmaceuticals, Strides Pharma Science, Wockhardt, Marksans Pharma, Neuland Laboratories, Unichem Laboratories, SMS Pharmaceuticals, Aarti Drugs, Aarti Pharmalabs, Alivus Life Sciences, Anthem Biosciences, Sai Life Sciences, Cohance Lifesciences, Concord Biotech, OneSource Specialty Pharma, Morepen Laboratories, FDC, Indoco Remedies, Caplin Point Laboratories, Rubicon Research, Shilpa Medicare, Blue Jet Healthcare, Sudeep Pharma, Innova Captab, Orchid Pharma, Gufic Biosciences, Dishman Carbogen Amcis, Panacea Biotec, Bliss GVS Pharma, Senores Pharmaceuticals, RPG Life Sciences, Lincoln Pharmaceuticals, Supriya Lifescience, NGL Fine-Chem, Hikal, Kopran, Amrutanjan Health Care, IOL Chemicals and Pharma, Corona Remedies, Sigachi Industries, Advanced Enzyme Technologies, Bajaj Healthcare, Solara Active Pharma Sciences, Venus Remedies, Sun Pharma Advanced Research Company]
+  companies: [Viyash Scientific, Sun Pharmaceutical, Dr. Reddy's Laboratories, Cipla, Lupin, Aurobindo Pharma, Zydus Lifesciences, Torrent Pharmaceuticals, Alkem Laboratories, Mankind Pharma, Biocon, Glenmark Pharmaceuticals, Divi's Laboratories, Laurus Labs, Ipca Laboratories, Ajanta Pharma, Alembic Pharmaceuticals, Gland Pharma, Emcure Pharmaceuticals, Natco Pharma, Jubilant Pharmova, Piramal Pharma, Granules India, Abbott India, Pfizer, GlaxoSmithKline Pharmaceuticals, Sanofi India, Sanofi Consumer Healthcare India, AstraZeneca Pharma India, Procter & Gamble Health, Eris Lifesciences, Akums Drugs & Pharmaceuticals, Strides Pharma Science, Wockhardt, Marksans Pharma, Neuland Laboratories, Unichem Laboratories, SMS Pharmaceuticals, Aarti Drugs, Aarti Pharmalabs, Alivus Life Sciences, Anthem Biosciences, Sai Life Sciences, Cohance Lifesciences, Concord Biotech, OneSource Specialty Pharma, Morepen Laboratories, FDC, Indoco Remedies, Caplin Point Laboratories, Rubicon Research, Shilpa Medicare, Blue Jet Healthcare, Sudeep Pharma, Innova Captab, Orchid Pharma, Gufic Biosciences, Dishman Carbogen Amcis, Panacea Biotec, Bliss GVS Pharma, Senores Pharmaceuticals, RPG Life Sciences, Lincoln Pharmaceuticals, Supriya Lifescience, NGL Fine-Chem, Hikal, Kopran, Amrutanjan Health Care, IOL Chemicals and Pharma, Corona Remedies, Sigachi Industries, Advanced Enzyme Technologies, Bajaj Healthcare, Solara Active Pharma Sciences, Venus Remedies, Sun Pharma Advanced Research Company]
+  exclude: [Rossari Biotech]
 - name: Real Estate
   code: sector.real_estate
   groups: [realty.developers, realty.platforms]
@@ -110,7 +114,7 @@ sectors:
   profile: company_results
   official: [IN0101, IN0401, IN0702]
   words: ['agro', 'agri[a-z]*', 'seeds?', 'fertili[sz]ers?', 'pesticides?', 'crop', 'farm', 'aqua', 'feeds?', 'tractors?']
-  companies: [Coromandel International, UPL, PI Industries, Bayer CropScience, Rallis India, Dhanuka Agritech, Sharda Cropchem, Sumitomo Chemical India, NACL Industries, India Pesticides, Astec LifeSciences, Bhagiradha Chemicals & Industries, Punjab Chemicals & Crop Protection, Bharat Rasayan, Godrej Agrovet, Kaveri Seed Company, Bombay Super Hybrid Seeds, Chambal Fertilisers & Chemicals, Paradeep Phosphates, Gujarat State Fertilizers & Chemicals, Rashtriya Chemicals & Fertilizers, Fertilisers and Chemicals Travancore, Madhya Bharat Agro Products, Krishana Phoschem, Escorts Kubota, Jain Irrigation Systems, Excel Industries]
+  companies: [Polysil Irrigation Systems, R M Drip and Sprinklers Systems, Coromandel International, UPL, PI Industries, Bayer CropScience, Rallis India, Dhanuka Agritech, Sharda Cropchem, Sumitomo Chemical India, NACL Industries, India Pesticides, Astec LifeSciences, Bhagiradha Chemicals & Industries, Punjab Chemicals & Crop Protection, Bharat Rasayan, Godrej Agrovet, Kaveri Seed Company, Bombay Super Hybrid Seeds, Chambal Fertilisers & Chemicals, Paradeep Phosphates, Gujarat State Fertilizers & Chemicals, Rashtriya Chemicals & Fertilizers, Fertilisers and Chemicals Travancore, Madhya Bharat Agro Products, Krishana Phoschem, Escorts Kubota, Jain Irrigation Systems, Excel Industries]
 - name: Apparel and Clothes
   code: sector.apparel
   profile: company_results
@@ -120,15 +124,15 @@ sectors:
 - name: Auto Ancillary
   code: sector.auto_ancillary
   profile: company_results
-  official: [IN0201]
+  official: [IN0201, IN0702]
   words: ['auto(motive)? (components?|ancillar(y|ies)|products)', 'axles?', 'wheels?', 'gears?', 'forgings?', 'pistons?', 'brakes?', 'clutch', 'automotive']
-  companies: [Bosch, Samvardhana Motherson International, Motherson Sumi Wiring India, UNO Minda, Bharat Forge, Tube Investments of India, Endurance Technologies, Sona BLW Precision Forgings, Belrise Industries, Minda Corporation, Varroc Engineering, Craftsman Automation, CIE Automotive India, ZF Commercial Vehicle Control Systems India, Sundram Fasteners, Gabriel India, ASK Automotive, Lumax Industries, Lumax Auto Technologies, Pricol, Subros, Suprajit Engineering, Banco Products (India), Jamna Auto Industries, Sansera Engineering, Happy Forgings, Ramkrishna Forgings, Asahi India Glass, Steel Strips Wheels, Wheels India, Rane Holdings, Rane (Madras), Automotive Axles, G N A Axles, FIEM Industries, Sharda Motor Industries, JTEKT India, Jay Bharat Maruti, Rico Auto Industries, Federal-Mogul Goetze (India), India Nippon Electricals, Bharat Seats, S.J.S. Enterprises, Carraro India, Tenneco Clean Air India, LG Balakrishnan & Bros, SPR Auto Technologies, RACL Geartech, India Motor Parts and Accessories, Studds Accessories, Balu Forge Industries, Kross, Nelcast]
+  companies: [SEDEMAC Mechatronics, Sandhar Technologies, Divgi Torqtransfer Systems, Bosch, Samvardhana Motherson International, Motherson Sumi Wiring India, UNO Minda, Bharat Forge, Tube Investments of India, Endurance Technologies, Sona BLW Precision Forgings, Belrise Industries, Minda Corporation, Varroc Engineering, Craftsman Automation, CIE Automotive India, ZF Commercial Vehicle Control Systems India, Sundram Fasteners, Gabriel India, ASK Automotive, Lumax Industries, Lumax Auto Technologies, Pricol, Subros, Suprajit Engineering, Banco Products (India), Jamna Auto Industries, Sansera Engineering, Happy Forgings, Ramkrishna Forgings, Asahi India Glass, Steel Strips Wheels, Wheels India, Rane Holdings, Rane (Madras), Automotive Axles, G N A Axles, FIEM Industries, Sharda Motor Industries, JTEKT India, Jay Bharat Maruti, Rico Auto Industries, Federal-Mogul Goetze (India), India Nippon Electricals, Bharat Seats, S.J.S. Enterprises, Carraro India, Tenneco Clean Air India, LG Balakrishnan & Bros, SPR Auto Technologies, RACL Geartech, India Motor Parts and Accessories, Studds Accessories, Balu Forge Industries, Kross, Nelcast]
 - name: Auto Manufacturers
   code: sector.auto_manufacturers
   profile: auto_makers
-  official: [IN0201]
+  official: [IN0201, IN0702]
   words: ['motors', 'motocorp', 'electric mobility']
-  companies: [Maruti Suzuki India, Mahindra & Mahindra, Tata Motors Passenger Vehicles, Tata Motors, Hyundai Motor India, Bajaj Auto, Hero MotoCorp, TVS Motor Company, Eicher Motors, Ashok Leyland, Force Motors, SML Mahindra, Atul Auto, Ather Energy, Ola Electric Mobility, JBM Auto]
+  companies: [Olectra Greentech, Maruti Suzuki India, Mahindra & Mahindra, Tata Motors Passenger Vehicles, Tata Motors, Hyundai Motor India, Bajaj Auto, Hero MotoCorp, TVS Motor Company, Eicher Motors, Ashok Leyland, Force Motors, SML Mahindra, Atul Auto, Ather Energy, Ola Electric Mobility, JBM Auto]
 - name: Auto Retail
   code: sector.auto_retail
   profile: company_results
@@ -176,19 +180,19 @@ sectors:
   official: [IN0101]
   all_of: [IN0101]
   words: ['chemicals?', 'chem', 'organics?', 'petrochem(icals)?', 'alkalies']
-  companies: [SRF, Pidilite Industries, Tata Chemicals, Deepak Nitrite, Aarti Industries, Atul, Gujarat Fluorochemicals, Navin Fluorine International, Himadri Speciality Chemical, BASF India, Linde India, Vinati Organics, Fine Organic Industries, Galaxy Surfactants, Alkyl Amines Chemicals, Balaji Amines, Clean Science and Technology, Laxmi Organic Industries, Anupam Rasayan India, Aether Industries, Acutaas Chemicals, Neogen Chemicals, Privi Speciality Chemicals, Jubilant Ingrevia, PCBL Chemical, Sudarshan Chemical Industries, Rossari Biotech, Epigral, GHCL, DCW, DCM Shriram, Archean Chemical Industries, Tatva Chintan Pharma Chem, Fineotex Chemical, NOCIL, Chemplast Sanmar, Gujarat Alkalies and Chemicals, Gujarat Narmada Valley Fertilizers & Chemicals, Deepak Fertilisers & Petrochemicals, Bodal Chemicals, Camlin Fine Sciences, Vishnu Chemicals, Elantas Beck India, Yasho Industries, TANFAC Industries, Tamilnadu Petroproducts, Manali Petrochemicals, S H Kelkar and Company, Paushak, J.G. Chemicals, Meghmani Organics, India Glycols, Styrenix Performance Materials, Solar Industries India, Apcotex Industries, Kama Holdings, Godrej Industries, Grauer & Weil (India), Platinum Industries, Prasol Chemicals, Indo Borax & Chemicals, The Andhra Sugars, Shree Pushkar Chemicals & Fertilisers]
+  companies: [Innovassynth Technologies (India), Chembond Material Technologies, SRF, Pidilite Industries, Tata Chemicals, Deepak Nitrite, Aarti Industries, Atul, Gujarat Fluorochemicals, Navin Fluorine International, Himadri Speciality Chemical, BASF India, Linde India, Vinati Organics, Fine Organic Industries, Galaxy Surfactants, Alkyl Amines Chemicals, Balaji Amines, Clean Science and Technology, Laxmi Organic Industries, Anupam Rasayan India, Aether Industries, Acutaas Chemicals, Neogen Chemicals, Privi Speciality Chemicals, Jubilant Ingrevia, PCBL Chemical, Sudarshan Chemical Industries, Rossari Biotech, Epigral, GHCL, DCW, DCM Shriram, Archean Chemical Industries, Tatva Chintan Pharma Chem, Fineotex Chemical, NOCIL, Chemplast Sanmar, Gujarat Alkalies and Chemicals, Gujarat Narmada Valley Fertilizers & Chemicals, Deepak Fertilisers & Petrochemicals, Bodal Chemicals, Camlin Fine Sciences, Vishnu Chemicals, Elantas Beck India, Yasho Industries, TANFAC Industries, Tamilnadu Petroproducts, Manali Petrochemicals, S H Kelkar and Company, Paushak, J.G. Chemicals, Meghmani Organics, India Glycols, Styrenix Performance Materials, Solar Industries India, Apcotex Industries, Kama Holdings, Godrej Industries, Grauer & Weil (India), Platinum Industries, Prasol Chemicals, Indo Borax & Chemicals, The Andhra Sugars, Shree Pushkar Chemicals & Fertilisers]
 - name: Defence
   code: sector.defence
   profile: company_results
   official: [IN0702]
   words: ['defen[cs]e', 'aerospace', 'aeronautics']
-  companies: [Hindustan Aeronautics, Bharat Electronics, Bharat Dynamics, Mazagon Dock Shipbuilders, Data Patterns (India), Astra Microwave Products, Zen Technologies, MTAR Technologies, Paras Defence and Space Technologies, Apollo Micro Systems, Azad Engineering, Dynamatic Technologies, Unimech Aerospace and Manufacturing, Premier Explosives, ideaForge Technology, Aequs, PTC Industries, BEML, Rossell Techsys, AXISCADES Technologies]
+  companies: [Ideaforge Technology, DCX Systems, Hindustan Aeronautics, Bharat Electronics, Bharat Dynamics, Mazagon Dock Shipbuilders, Data Patterns (India), Astra Microwave Products, Zen Technologies, MTAR Technologies, Paras Defence and Space Technologies, Apollo Micro Systems, Azad Engineering, Dynamatic Technologies, Unimech Aerospace and Manufacturing, Premier Explosives, ideaForge Technology, Aequs, PTC Industries, BEML, Rossell Techsys, AXISCADES Technologies]
 - name: Distributors
   code: sector.distributors
   profile: company_results
   official: [IN0901, IN0801, IN0206]
   words: ['distributors?', 'traders?', 'trading', 'peripherals']
-  companies: [Redington, Rashi Peripherals, Adani Enterprises, SG Mart, Creative Newtech, MSTC, Balmer Lawrie & Company]
+  companies: [MMTC, Redington, Rashi Peripherals, Adani Enterprises, SG Mart, Creative Newtech, MSTC, Balmer Lawrie & Company]
 - name: E-Commerce/App based Aggregator
   code: sector.ecommerce
   profile: company_results
@@ -206,13 +210,14 @@ sectors:
   profile: company_results
   official: [IN0202]
   words: ['appliances?']
-  companies: [Havells India, Voltas, Blue Star, LG Electronics India, Crompton Greaves Consumer Electricals, Orient Electric, V-Guard Industries, Bajaj Electricals, TTK Prestige, Symphony, IFB Industries, Eureka Forbes, Butterfly Gandhimathi Appliances, Stove Kraft, Bosch Home Comfort India]
+  companies: [Whirlpool of India, Atomberg Technologies, Havells India, Voltas, Blue Star, LG Electronics India, Crompton Greaves Consumer Electricals, Orient Electric, V-Guard Industries, Bajaj Electricals, TTK Prestige, Symphony, IFB Industries, Eureka Forbes, Butterfly Gandhimathi Appliances, Stove Kraft, Bosch Home Comfort India]
 - name: Electrical Equipment
   code: sector.electrical_equipment
   profile: company_results
   official: [IN0702]
   words: ['electricals?', 'cables?', 'transformers?', 'switchgears?', 'wires?', 'solar']
-  companies: [Siemens, ABB India, CG Power and Industrial Solutions, Hitachi Energy India, GE Vernova T&D India, Bharat Heavy Electricals, Suzlon Energy, Waaree Energies, Premier Energies, Emmvee Photovoltaic Power, Vikram Solar, Inox Wind, Polycab India, KEI Industries, R R Kabel, Finolex Cables, Apar Industries, Schneider Electric Infrastructure, Triveni Power Transmission, TD Power Systems, Voltamp Transformers, Shilchar Technologies, Atlanta Electricals, Indo Tech Transformers, Bharat Bijlee, Genus Power Infrastructures, Quality Power Electrical, Transrail Lighting, Diamond Power Infrastructure, Paramount Communications, Dynamic Cables, V Marc India, Ram Ratna Wires, Precision Wires India, KSH International, Fujiyama Power Systems, Saatvik Green Energy, Sterling and Wilson Renewable Energy, Waaree Renewable Technologies, Surya Roshni, Exicom Tele-Systems, Skipper, Karamtara Engineering, GE Power India, Techno Electric & Engineering, Servotech Renewable Power System, Spectrum Electrical Industries, Modison]
+  companies: [Siemens Energy India, Powerica, Triveni Turbine, Websol Energy System, Siemens, ABB India, CG Power and Industrial Solutions, Hitachi Energy India, GE Vernova T&D India, Bharat Heavy Electricals, Suzlon Energy, Waaree Energies, Premier Energies, Emmvee Photovoltaic Power, Vikram Solar, Inox Wind, Polycab India, KEI Industries, R R Kabel, Finolex Cables, Apar Industries, Schneider Electric Infrastructure, Triveni Power Transmission, TD Power Systems, Voltamp Transformers, Shilchar Technologies, Atlanta Electricals, Indo Tech Transformers, Bharat Bijlee, Genus Power Infrastructures, Quality Power Electrical, Transrail Lighting, Diamond Power Infrastructure, Paramount Communications, Dynamic Cables, V Marc India, Ram Ratna Wires, Precision Wires India, KSH International, Fujiyama Power Systems, Saatvik Green Energy, Sterling and Wilson Renewable Energy, Waaree Renewable Technologies, Surya Roshni, Exicom Tele-Systems, Skipper, Karamtara Engineering, GE Power India, Techno Electric & Engineering, Servotech Renewable Power System, Spectrum Electrical Industries, Modison]
+  exclude: [Hathway Cable & Datacom]
 - name: Electronic Manufacturers
   code: sector.electronics
   profile: company_results
@@ -224,7 +229,8 @@ sectors:
   profile: company_results
   official: [IN0702, IN0901, IN0701]
   words: ['engineer(s|ing)', 'machiner(y|ies)', 'machine tools?', 'engines?', 'pumps?', 'compressors?']
-  companies: [Larsen & Toubro, Cummins India, Thermax, AIA Engineering, Elgi Equipments, Kirloskar Oil Engines, Kirloskar Brothers, Kirloskar Pneumatic Company, Ingersoll Rand (India), Carborundum Universal, Grindwell Norton, Jyoti CNC Automation, Action Construction Equipment, Ajax Engineering, KSB, Shakti Pumps (India), Oswal Pumps, WPIL, Praj Industries, Elecon Engineering Company, Shanthi Gears, LMW, Isgec Heavy Engineering, GMM Pfaudler, HLE Glascoat, The Anup Engineering, INOX India, Engineers India, Greaves Cotton, 3M India, Ador Welding, Wendt (India), Standard Engineering Technology, Lloyds Engineering Works, Walchandnagar Industries, DEE Development Engineers, Windsor Machines, Yuken India, Steelcast, Technocraft Industries (India), Eimco Elecon (India), Kabra Extrusiontechnik, Uniparts India, Aeroflex Industries, Sanghvi Movers]
+  companies: [Tega Industries, HVAX Technologies, Birla Precision Technologies, Fabtech Technologies, Larsen & Toubro, Cummins India, Thermax, AIA Engineering, Elgi Equipments, Kirloskar Oil Engines, Kirloskar Brothers, Kirloskar Pneumatic Company, Ingersoll Rand (India), Carborundum Universal, Grindwell Norton, Jyoti CNC Automation, Action Construction Equipment, Ajax Engineering, KSB, Shakti Pumps (India), Oswal Pumps, WPIL, Praj Industries, Elecon Engineering Company, Shanthi Gears, LMW, Isgec Heavy Engineering, GMM Pfaudler, HLE Glascoat, The Anup Engineering, INOX India, Engineers India, Greaves Cotton, 3M India, Ador Welding, Wendt (India), Standard Engineering Technology, Lloyds Engineering Works, Walchandnagar Industries, DEE Development Engineers, Windsor Machines, Yuken India, Steelcast, Technocraft Industries (India), Eimco Elecon (India), Kabra Extrusiontechnik, Uniparts India, Aeroflex Industries, Sanghvi Movers]
+  exclude: [Bhansali Engineering Polymers, SoftTech Engineers]
 - name: FMCG
   code: sector.fmcg
   profile: company_results
@@ -251,7 +257,7 @@ sectors:
   profile: company_results
   official: [IN0202]
   words: ['furnitures?', 'furnishings?', 'mattress(es)?']
-  companies: [Wakefit Innovations, Sheela Foam, Nilkamal]
+  companies: [Transteel Seating Technologies, Wakefit Innovations, Sheela Foam, Nilkamal]
 - name: Gas Distribution
   code: sector.gas_distribution
   profile: company_results
@@ -271,14 +277,17 @@ sectors:
   official: [IN0801]
   all_of: [IN0801]
   words: ['infotech', 'software', 'technolog(y|ies)', 'infosystems?', 'systems', 'digital', 'cyber']
-  companies: [Tata Consultancy Services, Infosys, HCL Technologies, Wipro, Tech Mahindra, LTM, Persistent Systems, Coforge, Mphasis, Hexaware Technologies, L&T Technology Services, KPIT Technologies, Tata Technologies, Oracle Financial Services Software, Cyient, Zensar Technologies, Birlasoft, Sonata Software, Mastek, Happiest Minds Technologies, Intellect Design Arena, Newgen Software Technologies, Latent View Analytics, Aurionpro Solutions, Nucleus Software Exports, RateGain Travel Technologies, C.E. Info Systems, Tanla Platforms, Affle 3i, Route Mobile, R Systems International, Ramco Systems, Saksoft, Sasken Technologies, InfoBeans Technologies, Expleo Solutions, Genesys International Corporation, eMudhra, E2E Networks, Black Box, Moschip Technologies]
+  companies: [SoftTech Engineers, Tata Consultancy Services, Infosys, HCL Technologies, Wipro, Tech Mahindra, LTM, Persistent Systems, Coforge, Mphasis, Hexaware Technologies, L&T Technology Services, KPIT Technologies, Tata Technologies, Oracle Financial Services Software, Cyient, Zensar Technologies, Birlasoft, Sonata Software, Mastek, Happiest Minds Technologies, Intellect Design Arena, Newgen Software Technologies, Latent View Analytics, Aurionpro Solutions, Nucleus Software Exports, RateGain Travel Technologies, C.E. Info Systems, Tanla Platforms, Affle 3i, Route Mobile, R Systems International, Ramco Systems, Saksoft, Sasken Technologies, InfoBeans Technologies, Expleo Solutions, Genesys International Corporation, eMudhra, E2E Networks, Black Box, Moschip Technologies]
+  # These words appear in every industry, so they count only if no other sector claims the company.
+  weak_words: true
+  exclude: [Glass Wall Systems (India), Innovators Facade Systems, Gujarat Winding Systems, Camson Bio Technologies, Pressure Sensitive Systems (India), Kingfa Science & Technology (India), Jasch Gauging Technologies, Sika Interplant Systems, IKIO Technologies, Vinyas Innovative Technologies, Springform Technology, Lippi Systems, Switching Technologies Gunther, Valplast Technologies, Jain Irrigation Systems]
 - name: Infrastructure
   code: sector.infrastructure
   profile: company_results
   official: [IN0701, IN0901, IN0702]
   all_of: [IN0701]
   words: ['infra(structures?|projects?|tech)?', 'constructions?', 'buildcon', 'roads?', 'highways?']
-  companies: [Larsen & Toubro, Kalpataru Projects International, KEC International, NCC, Afcons Infrastructure, NBCC (India), IRB Infrastructure Developers, Dilip Buildcon, G R Infraprojects, Cemindia Projects, PNC Infratech, J. Kumar Infraprojects, KNR Constructions, H.G. Infra Engineering, PSP Projects, Ceigall India, Welspun Enterprises, Hindustan Construction Company, Ramky Infrastructure, Man Infraconstruction, Jyoti Structures, Garuda Construction & Engineering, Bajel Projects]
+  companies: [Markolines Pavement Technologies, Larsen & Toubro, Kalpataru Projects International, KEC International, NCC, Afcons Infrastructure, NBCC (India), IRB Infrastructure Developers, Dilip Buildcon, G R Infraprojects, Cemindia Projects, PNC Infratech, J. Kumar Infraprojects, KNR Constructions, H.G. Infra Engineering, PSP Projects, Ceigall India, Welspun Enterprises, Hindustan Construction Company, Ramky Infrastructure, Man Infraconstruction, Jyoti Structures, Garuda Construction & Engineering, Bajel Projects]
 - name: Insurance
   year_measure: premium
   code: sector.insurance
@@ -314,10 +323,10 @@ sectors:
 - name: Metals & Mining
   code: sector.metals_mining
   profile: company_results
-  official: [IN0103]
+  official: [IN0103, IN0702, IN0301]
   all_of: [IN0103]
   words: ['steels?', 'metals?', 'ispat', 'alumini?um', 'copper', 'zinc', 'mining', 'minerals?', 'iron', 'alloys?', 'coal']
-  companies: [Tata Steel, JSW Steel, Hindalco Industries, Vedanta, Vedanta Aluminium Metal, Steel Authority of India, Jindal Steel, Jindal Stainless, Coal India, Hindustan Zinc, National Aluminium Company, NMDC, NMDC Steel, Lloyds Metals & Energy, APL Apollo Tubes, Welspun Corp, Shyam Metalics and Energy, Jindal Saw, Ratnamani Metals & Tubes, Maharashtra Seamless, Godawari Power & Ispat, Sarda Energy & Minerals, Sandur Manganese & Iron Ores, Gujarat Mineral Development, MOIL, KIOCL, Gravita India, Pondy Oxides & Chemicals, Jain Resource Recycling, Kirloskar Ferrous Industries, Electrosteel Castings, Jayaswal Neco Industries, Jai Balaji Industries, Gallantt Ispat, Sunflag Iron & Steel, Usha Martin, Kalyani Steels, Mukand, Prakash Industries, Goodluck India, Sambhv Steel Tubes, Venus Pipes and Tubes, Hariom Pipe Industries, JTL Industries, Man Industries, MSP Steel & Power, Indian Metals & Ferro Alloys, Ashapura Minechem, Bansal Wire Industries, Bharat Wire Ropes, Rajratan Global Wire, Vardhman Special Steels, Welspun Specialty Solutions, Shivalik Bimetal Controls, MMP Industries, Graphite India, NAVA]
+  companies: [Bharat Coking Coal, HEG Advanced Materials, Mishra Dhatu Nigam, Tata Steel, JSW Steel, Hindalco Industries, Vedanta, Vedanta Aluminium Metal, Steel Authority of India, Jindal Steel, Jindal Stainless, Coal India, Hindustan Zinc, National Aluminium Company, NMDC, NMDC Steel, Lloyds Metals & Energy, APL Apollo Tubes, Welspun Corp, Shyam Metalics and Energy, Jindal Saw, Ratnamani Metals & Tubes, Maharashtra Seamless, Godawari Power & Ispat, Sarda Energy & Minerals, Sandur Manganese & Iron Ores, Gujarat Mineral Development, MOIL, KIOCL, Gravita India, Pondy Oxides & Chemicals, Jain Resource Recycling, Kirloskar Ferrous Industries, Electrosteel Castings, Jayaswal Neco Industries, Jai Balaji Industries, Gallantt Ispat, Sunflag Iron & Steel, Usha Martin, Kalyani Steels, Mukand, Prakash Industries, Goodluck India, Sambhv Steel Tubes, Venus Pipes and Tubes, Hariom Pipe Industries, JTL Industries, Man Industries, MSP Steel & Power, Indian Metals & Ferro Alloys, Ashapura Minechem, Bansal Wire Industries, Bharat Wire Ropes, Rajratan Global Wire, Vardhman Special Steels, Welspun Specialty Solutions, Shivalik Bimetal Controls, MMP Industries, Graphite India, NAVA]
 - name: Oil
   code: sector.oil
   profile: oil_refining
@@ -347,7 +356,7 @@ sectors:
 - name: Plastic and Polymers
   code: sector.plastics
   profile: company_results
-  official: [IN0702, IN0101]
+  official: [IN0702, IN0101, IN0202]
   words: ['plastics?', 'polymers?', 'plast', 'poly[a-z]*']
   companies: [Supreme Industries, Astral, Finolex Industries, Prince Pipes & Fittings, Supreme Petrochem, Kingfa Science & Technology (India), Bhansali Engineering Polymers, Shaily Engineering Plastics, Ddev Plastiks Industries, Responsive Industries, Safari Industries (India), VIP Industries, Time Technoplast, Nilkamal, Cello World, Premier Polyfilm]
 - name: Power
@@ -360,16 +369,16 @@ sectors:
 - name: Professional Services
   code: sector.professional_services
   profile: company_results
-  official: [IN0901, IN0801]
+  official: [IN0901, IN0801, IN0206]
   not_words: ['tata consultancy', 'finance']
   words: ['consultan(ts|cy)', 'advisory', 'staffing', 'management services', 'facilit(y|ies)']
-  companies: [Quess Corp, Teamlease Services, SIS, Updater Services, Bluspring Enterprises, Firstsource Solutions, eClerx Services, Sagility, Inventurus Knowledge Solutions, Indegene, Hinduja Global Solutions, BLS International Services, BLS E-Services, CMS Info Systems, One Point One Solutions, Alldigi Tech, RITES]
+  companies: [Central Mine Planning & Design Institute, Quess Corp, Teamlease Services, SIS, Updater Services, Bluspring Enterprises, Firstsource Solutions, eClerx Services, Sagility, Inventurus Knowledge Solutions, Indegene, Hinduja Global Solutions, BLS International Services, BLS E-Services, CMS Info Systems, One Point One Solutions, Alldigi Tech, RITES]
 - name: Railways
   code: sector.railways
   profile: company_results
   official: [IN0701, IN0702, IN0901, IN0206, IN0501]
   words: ['rail(way|ways)?', 'wagons?']
-  companies: [Indian Railway Catering And Tourism Corporation, Rail Vikas Nigam, IRCON International, RITES, Jupiter Wagons, Titagarh Rail Systems, Texmaco Rail & Engineering, BEML, Kernex Microsystems (India), HBL Engineering]
+  companies: [Concord Control Systems, Indian Railway Catering And Tourism Corporation, Rail Vikas Nigam, IRCON International, RITES, Jupiter Wagons, Titagarh Rail Systems, Texmaco Rail & Engineering, BEML, Kernex Microsystems (India), HBL Engineering]
 - name: Rating Agencies
   code: sector.rating_agencies
   profile: company_results
@@ -419,7 +428,7 @@ sectors:
   profile: company_results
   official: [IN1102, IN0901, IN0103]
   words: ['waste', 'recycl(ing|ers?)', 'enviro[a-z]*', 'e ?waste']
-  companies: [Antony Waste Handling Cell, Ganesha Ecosphere, Gravita India, Jain Resource Recycling, Ramky Infrastructure]
+  companies: [Refex Industries, CMR Green Technologies, Antony Waste Handling Cell, Ganesha Ecosphere, Gravita India, Jain Resource Recycling, Ramky Infrastructure]
 - name: Water Distribution
   code: sector.water
   profile: company_results
