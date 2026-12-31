@@ -115,3 +115,13 @@ def test_a_public_site_offers_no_way_to_save(snapshot, monkeypatch):
     monkeypatch.setenv("ARTHANETRA_PUBLIC", "1")
     at.run()
     assert not at.exception and "Name" not in [t.label for t in at.sidebar.text_input]
+
+
+def test_no_page_leads_to_github(db):
+    """Neither the host's source-code button nor a source link of our own."""
+    from arthanetra.catalogue.overview import sources
+    from arthanetra.settings import ROOT
+
+    page = (ROOT / "src/arthanetra/ui/app.py").read_text(encoding="utf-8")
+    assert "[data-testid=stToolbarActions]" in page and "github.com" not in page
+    assert not [s["name"] for s in sources(db) if "github" in (s["url"] or "")]

@@ -27,6 +27,7 @@ from arthanetra.ui import charts
 from arthanetra.units import UNIT_LABELS
 
 st.set_page_config("ARTHANETRA Research AI", page_icon=":material/monitoring:", layout="wide")
+# The hosting service adds its own buttons at the top right, such as a link to the source code. They stay hidden.
 st.html("""<style>
 .block-container{padding-top:3.4rem;max-width:1240px}
 h1{font-size:2rem!important;font-weight:600!important} h2{font-size:1.35rem!important;font-weight:600!important}
@@ -36,6 +37,7 @@ h3{font-size:1.1rem!important;font-weight:600!important}
 [data-testid=stMetricLabel] p,[data-testid=stCaptionContainer],[data-testid=stCaptionContainer] p{color:#98a2b3!important;opacity:1!important}
 [data-testid=stMultiSelect] [data-tag]{background:#2a3240!important;color:#d9dee6!important}
 blockquote,blockquote p{color:#d9dee6!important;opacity:1!important} blockquote{border-left-color:#c8a24a!important}
+[data-testid=stToolbarActions],[data-testid=stAppDeployButton]{display:none!important}
 :focus-visible{outline:2px solid #c8a24a!important;outline-offset:2px}
 @media(max-width:640px){.block-container{padding-left:1rem;padding-right:1rem} h1{font-size:1.55rem!important}}
 </style>""")

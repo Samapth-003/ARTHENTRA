@@ -42,7 +42,7 @@ SOURCES = {
     filings.SOURCE_ID: dict(
         name="Company results filed with the exchange",
         publisher="The companies, as read by the Arthanetra application",
-        url="https://github.com/Samapth-003/Arthanetra/tree/main/data/starter",
+        url="https://www.bseindia.com/corporates/ann.html",
         kind="issuer",
         cadence_days=92,
         licence_note="Figures only, each with a link to its filing. The filings are not copied.",
@@ -91,9 +91,12 @@ PORT_RULE = (
 
 def ensure_registered_sources(session: Session) -> None:
     for source_id, values in SOURCES.items():
-        if session.get(Source, source_id) is None:
+        source = session.get(Source, source_id)
+        if source is None:
             note = {"licence_note": "Government publication; figures cited with a link."}
             session.add(Source(id=source_id, **note | values))
+        else:
+            source.url = values["url"]
     session.flush()
 
 
