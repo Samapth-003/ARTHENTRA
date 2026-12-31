@@ -5,13 +5,13 @@ from __future__ import annotations
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 
 from ..catalogue.service import descendants, participants
 from ..metrics.registry import get_registry
 from ..metrics.series import points
-from ..models import Document, Entity, Event, Observation, Statement
+from ..models import Document, Entity, Event, Observation, Source, Statement
 from ..timeutil import as_cutoff, iso_utc, period_label
 
 WINDOWS = (7, 30, 90)
@@ -110,6 +110,76 @@ def statements(session: Session, code: str, as_of=None, entity_ids: list[str] | 
             }
         )
     return out
+
+
+def whats_new(session: Session, days: int = 7, as_of=None, code: str | None = None) -> dict:
+    """Releases with figures, and headlines, by the day they were published. ``code`` keeps one group."""
+    today = _day(as_of)
+    start, cutoff = today - timedelta(days=days - 1), iso_utc(as_cutoff(as_of))
+    members = {p.entity.id for p in participants(session, code, as_of)} if code else None
+    figures = (
+        select(
+            Document.title, Document.url, Document.published_on, Document.period_end, Source.publisher, Source.kind,
+            Document.release_rule, Observation.entity_id, Observation.metric,
+            Observation.period_end.label("figure_for"), Observation.geography,
+        )
+        .join(Observation, Observation.document_id == Document.id)
+        .join(Source, Source.id == Document.source_id)
+        .where(Document.release_at <= cutoff, Document.published_on.is_not(None))
+    )  # fmt: skip
+    if members is not None:
+        figures = figures.where(Observation.entity_id.in_(members))
+    names = dict(session.execute(select(Entity.id, Entity.name)).all())
+    found = session.execute(figures.where(Document.published_on >= start)).all()
+    releases: dict[tuple, dict] = {}
+    for title, url, day, period, publisher, kind, rule, entity_id, *figure in found:
+        # One file can be on record twice, once read by hand and once by the parser.
+        row = releases.setdefault(
+            (day, url),
+            {"title": title, "url": url, "publisher": publisher, "kind": kind, "figures": set(), "companies": set()},
+        )
+        row["period_end"] = period.isoformat() if period else None
+        row["day_estimated"] = "deadline" in rule
+        row["figures"].add((entity_id, *figure))
+        row["companies"].add(names[entity_id])
+    by_day: dict[date, dict] = defaultdict(lambda: {"releases": [], "news": []})
+    for (day, _), row in releases.items():
+        by_day[day]["releases"].append(row | {"figures": len(row["figures"]), "companies": sorted(row["companies"])})
+    events = select(Event).where(Event.release_at <= cutoff)
+    if members is not None:
+        events = events.where(Event.entity_id.in_(members) | Event.node_code.in_(descendants(session, code)))
+    for item in session.scalars(events.where(Event.published_on >= start)):
+        by_day[item.published_on]["news"].append(
+            {
+                "title": item.title,
+                "url": item.url,
+                "company": names.get(item.entity_id, "Whole industry"),
+                "source": item.source_name,
+                "category": item.category,
+            }
+        )
+    newest = max(
+        filter(
+            None,
+            (
+                session.scalar(select(func.max(figures.subquery().c.published_on))),
+                session.scalar(select(func.max(events.subquery().c.published_on))),
+            ),
+        ),
+        default=None,
+    )
+    out = []
+    for day in sorted(by_day, reverse=True):
+        item = by_day[day]
+        item["releases"].sort(key=lambda r: (-r["figures"], r["title"]))
+        item["news"].sort(key=lambda r: (r["company"], r["title"]))
+        out.append({"day": day.isoformat(), **item})
+    return {
+        "from": start.isoformat(),
+        "to": today.isoformat(),
+        "newest": newest.isoformat() if newest else None,
+        "days": out,
+    }
 
 
 def disagreements(session: Session, code: str, as_of=None, limit: int = 50) -> dict:

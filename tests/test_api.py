@@ -124,3 +124,9 @@ def test_listed_companies(client):
 def test_sector_list_endpoint(client):
     found = client.get("/v1/sectors").json()
     assert len(found) == 60 and all(s["groups"] for s in found)
+
+
+def test_whats_new(client):
+    found = client.get("/v1/whats-new", params={"days": 7, "as_of": "2026-12-24"}).json()
+    assert found["days"][0]["day"] == "2026-12-24"
+    assert client.get("/v1/whats-new", params={"code": "no.such"}).status_code == 404

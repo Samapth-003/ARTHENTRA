@@ -143,6 +143,16 @@ def industry_composite(code: str, db: Db, peers: Peers = None, as_of: date | Non
     return composite(db, code, peers=peers, as_of=as_of)
 
 
+@app.get("/v1/whats-new")
+def whats_new(
+    db: Db, days: Annotated[int, Query(ge=1, le=365)] = 7, code: str | None = None, as_of: date | None = None
+) -> dict:
+    """New figures and headlines by the day they were published, for every sector or one group."""
+    if code and service.node(db, code) is None:
+        raise HTTPException(404, f"unknown industry {code!r}")
+    return developments.whats_new(db, days, as_of, code)
+
+
 @app.get("/v1/industries/{code}/developments")
 def industry_developments(
     code: str, db: Db, days: Annotated[int, Query(ge=1, le=3650)] = 90, as_of: date | None = None

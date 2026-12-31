@@ -32,7 +32,7 @@ Official data is bundled, so it works without internet access after the installa
 
 | Sector | Discovered | Evidence | Forecast |
 |---|---|---|---|
-| Mobile telecom | 8 operators and groups | TRAI monthly reports, Sep 2018 to Nov 2026, India and 22 areas | Jio, Vi, BSNL. Airtel withheld |
+| Mobile telecom | 8 operators and groups | TRAI monthly reports, Sep 2018 to Nov 2026, India and 22 areas | Jio, Vi, BSNL, and MTNL three months ahead. Airtel withheld |
 | Telecom revenue | Jio, Airtel, Vi, BSNL, MTNL | TRAI quarterly reports, adjusted gross revenue, Dec 2014 to Sep 2026 | Airtel, Jio, BSNL. Vi and MTNL withheld |
 | Large listed companies | 91, across about 30 sectors | Their own exchange filings, mostly 4 to 7 quarters | Withheld: too little history |
 | Seaports | 12 major ports, plus docks, terminals and private ports | Ministry of Ports monthly cargo, Jul 2021 to Nov 2026 | All 12 major ports |

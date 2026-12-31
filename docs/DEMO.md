@@ -15,7 +15,8 @@
 8. **Ask.** Try “Compare Geo, Airtel, Vi and BSENL subscribers”, then “Which stock should I buy?”, then “What is
    Jio's EBITDA margin?”. The last two are declined and not verified.
 9. **Data, then Data coverage.** The total number of companies in India is shown as unknown.
-10. **Report.** Download the PDF or the frozen snapshot.
-11. **Sector: Tyre, Cement, Oil or any other.** Revenue and profit for the September 2026 quarter. On Compare, change the
+10. **What’s new** and **About.** What was published each day, where the figures come from and how forecasts are tested.
+11. **Report.** Download the PDF or the frozen snapshot.
+12. **Sector: Tyre, Cement, Oil or any other.** Revenue and profit for the September 2026 quarter. On Compare, change the
     measure. Oil also has crude processed, and Aviation has two years of market share.
 12. **Data, then Listed companies.** Search for “hospital” or filter by sector. Companies with no stated sector say so.

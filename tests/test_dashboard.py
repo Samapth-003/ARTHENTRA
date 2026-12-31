@@ -7,7 +7,20 @@ from arthanetra.settings import ROOT
 
 from .conftest import PRIVATE
 
-PAGES = ["overview", "compare", "company", "listed", "developments", "forecast", "ask", "coverage", "brief", "admin"]
+PAGES = [
+    "overview",
+    "new",
+    "about",
+    "compare",
+    "company",
+    "listed",
+    "developments",
+    "forecast",
+    "ask",
+    "coverage",
+    "brief",
+    "admin",
+]
 SCRIPT = """
 import runpy, streamlit as st
 st.navigation = lambda pages, **k: type("Nav", (), {{"run": lambda self: None}})()
@@ -125,3 +138,31 @@ def test_no_page_leads_to_github(db):
     page = (ROOT / "src/arthanetra/ui/app.py").read_text(encoding="utf-8")
     assert "[data-testid=stToolbarActions]" in page and "github.com" not in page
     assert not [s["name"] for s in sources(db) if "github" in (s["url"] or "")]
+
+
+def test_whats_new_and_about_show_only_what_is_on_file(db):
+    from datetime import date
+
+    from arthanetra.research import about, developments
+
+    found = developments.whats_new(db, 7, date(2026, 12, 24))
+    assert [d["day"] for d in found["days"]] == sorted((d["day"] for d in found["days"]), reverse=True)
+    assert found["days"][0]["day"] == "2026-12-24"
+    (report,) = found["days"][0]["releases"]
+    assert "November, 2026" in report["title"] and "Reliance Jio Infocomm" in report["companies"]
+    before = developments.whats_new(db, 7, date(2026, 12, 23))
+    assert before["to"] == "2026-12-23" and before["days"][0]["day"] < "2026-12-24"
+    banks = developments.whats_new(db, 7, date(2026, 12, 24), "banking.psu")
+    assert not any(d["releases"] for d in banks["days"]) and banks["newest"]
+
+    facts = about.facts(db)
+    assert facts["counts"]["Figures"] > 30_000
+    measures = {(f["Measure"], f["Ahead"]): f["Companies or ports"] for f in facts["forecasts"]}
+    assert measures[("Cargo handled", "1 month")] == 12
+    assert measures[("Mobile plus M2M subscriptions", "3 months")] == 4  # MTNL has only this one
+
+
+def test_source_text_cannot_act_as_formatting():
+    from arthanetra.ui.text import plain
+
+    assert plain("[x](http://bad) <b>$1$") == r"\[x\](http\://bad) \<b\>\$1\$"

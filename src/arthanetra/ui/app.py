@@ -20,10 +20,11 @@ from arthanetra.metrics.compare import compare, composite, eligible
 from arthanetra.metrics.registry import get_registry
 from arthanetra.metrics.series import points
 from arthanetra.metrics.years import choices, compare_sectors, compare_years
-from arthanetra.research import developments, report
+from arthanetra.research import about, developments, report
 from arthanetra.research.ask import ask
 from arthanetra.settings import get_settings
 from arthanetra.ui import charts
+from arthanetra.ui.text import plain
 from arthanetra.units import UNIT_LABELS
 
 st.set_page_config("ARTHANETRA Research AI", page_icon=":material/monitoring:", layout="wide")
@@ -58,6 +59,14 @@ STATUS = {
     "cancelled": "✕ Cancelled",
     "reported": "● Reported",
 }
+KINDS = {
+    "regulator": "Regulator",
+    "ministry": "Ministry",
+    "issuer": "Company filing or company website",
+    "exchange": "Stock exchange",
+    "press": "Press report",
+}
+NEWS_ROWS = 8
 CHART_ROWS = 20
 YEAR_ROWS = 12
 
@@ -143,7 +152,7 @@ def sidebar(session) -> dict:
                         if st.button("Save", disabled=not (title and peers)):
                             service.save_peer_set(session, title, code, peers, utcnow())
                             st.success("Saved.")
-        foot.caption(f"Version {__version__}. No price targets or stock picks.")
+        foot.caption(f"Version {__version__}. No price targets or stock picks. Not investment advice.")
     return {
         "code": code,
         "as_of": as_of,
@@ -691,6 +700,121 @@ def page_developments(session, ctx):
             st.dataframe(pd.DataFrame(found["restatements"]), hide_index=True)
 
 
+def page_new(session, ctx):
+    st.title("What’s new")
+    a, b, c = st.columns(3)
+    scope = a.segmented_control("Show", ["All sectors", ctx["node"].name], default="All sectors") or "All sectors"
+    days = b.segmented_control("Published in the last", [7, 30, 90], default=7, format_func=lambda d: f"{d} days") or 7
+    kind = c.segmented_control("Type", ["Everything", "Figures", "News"], default="Everything") or "Everything"
+    code = None if scope == "All sectors" else ctx["code"]
+    found = _whats_new(session, days, ctx["as_of"], code, _stamp(session))
+    st.caption(
+        "By the day each item was published. New releases are looked for once a day. Headlines are collected "
+        "automatically and nobody checks them, so open the source before you rely on one."
+    )
+    keep = {"Figures": ("releases",), "News": ("news",)}.get(kind, ("releases", "news"))
+    dated = [d | {k: [] for k in ("releases", "news") if k not in keep} for d in found["days"]]
+    dated = [d for d in dated if d["releases"] or d["news"]]
+    if found["days"] and not dated:
+        st.info(f"No {kind.lower()} in the last {days} days. Choose a longer time or another type.")
+    if not found["days"]:
+        newest = found["newest"]
+        text = f"Nothing was published in the last {days} days."
+        st.info(f"{text} The newest item is from {_long_day(newest)}." if newest else f"{text} Nothing is on file.")
+    for item in dated:
+        st.header(_long_day(item["day"]), divider="gray")
+        for r in item["releases"]:
+            who = r["companies"]
+            named = ", ".join(who) if len(who) <= 4 else f"{', '.join(who[:3])} and {len(who) - 3} more"
+            count = f"{number(r['figures'])} new figure{'s' if r['figures'] != 1 else ''}"
+            note = " The day is estimated from the filing deadline." if r["day_estimated"] else ""
+            st.markdown(
+                f"**{plain(r['title'])}**  \n{count} · {plain(named)} · [{plain(r['publisher'])}]({r['url']})"
+                f"  \n:gray[{KINDS.get(r['kind'], 'Source')}.{note}]"
+            )
+        if item["news"]:
+            shown, rest = item["news"][:NEWS_ROWS], item["news"][NEWS_ROWS:]
+            st.markdown("**In the news**")
+            _headlines(shown)
+            if rest:
+                with st.expander(f"{len(rest)} more headline{'s' if len(rest) != 1 else ''}"):
+                    _headlines(rest)
+
+
+def _headlines(rows: list[dict]) -> None:
+    st.markdown(
+        "\n".join(
+            f"- {plain(e['company'])}: [{plain(e['title'])}]({e['url']}) :gray[{plain(e['source'])}]" for e in rows
+        )
+    )
+
+
+def _long_day(day: str) -> str:
+    when = date.fromisoformat(day)
+    return f"{when:%A}, {when.day} {when:%B %Y}"
+
+
+def page_about(session, ctx):
+    st.title("About")
+    facts = _about(session, _stamp(session))
+    st.markdown(
+        "ARTHANETRA Research AI compares companies in Indian industries, using dated public documents. It shows how "
+        "companies compare, what changed, what management said, and what may happen next in operating terms such as "
+        "subscribers, revenue or cargo."
+    )
+    st.warning(
+        "**This is not investment advice.** The site gives no share-price targets and no recommendation to buy, sell or "
+        "hold. Figures can be late, incomplete or wrong. Check the source before you make a decision, and ask a "
+        "registered adviser about your own situation."
+    )
+    st.header("What is on file", divider="gray")
+    for column, (label, value) in zip(st.columns(4), facts["counts"].items(), strict=True):
+        column.metric(label, number(value))
+    st.header("Where the figures come from", divider="gray")
+    st.markdown(
+        "Every figure links to the document it came from. Official releases and company filings are used first. A press "
+        "report is used only where neither is on file."
+    )
+    st.dataframe(pd.DataFrame(facts["sources"]), hide_index=True)
+    st.markdown(
+        "- **Published or worked out.** Most figures are shown as printed. Some are worked out from printed ones, for "
+        "example a quarter from a half-year total, and are marked that way.\n"
+        "- **Missing stays missing.** A gap is shown as a gap. No figure is guessed.\n"
+        "- **Revisions are kept.** A revised figure is added beside the first one, so a past date shows what was known "
+        "then.\n"
+        "- **Sectors.** A company can be in several. A placement marked “review” follows from its name or main business "
+        "and nobody has confirmed it yet.\n"
+        "- **Headlines.** They come from GDELT, an open news index, and are not checked by hand."
+    )
+    st.header("How forecasts are tested", divider="gray")
+    st.markdown(
+        "1. The past is replayed release by release. Each test forecast uses only what was published by that day.\n"
+        "2. Simple rules, such as “no change”, compete with statistical and machine-learning methods. An advanced method "
+        "is used only if it clearly beats the best simple one.\n"
+        "3. The newest periods are kept apart for a final test: 12 months, or 8 quarters.\n"
+        "4. With too little history, or past ranges that proved unreliable, no forecast is shown and the page says why."
+    )
+    if facts["forecasts"]:
+        st.markdown("**Average miss in the final test**, as a share of the last known figure:")
+        st.dataframe(pd.DataFrame(facts["forecasts"]), hide_index=True)
+        st.caption("A forecast is an estimate. The actual figure can fall outside the range shown.")
+    st.header("Independence", divider="gray")
+    st.markdown(
+        "This site is not run or approved by the companies, regulators, ministries or exchanges it names. Their names "
+        "are used only to say whose figures these are."
+    )
+
+
+@st.cache_data(ttl=3600, max_entries=40, show_spinner=False)
+def _whats_new(_session, days: int, as_of, code: str | None, stamp: tuple) -> dict:
+    return developments.whats_new(_session, days, as_of, code)
+
+
+@st.cache_data(ttl=3600, max_entries=4, show_spinner="Collecting the facts.")
+def _about(_session, stamp: tuple) -> dict:
+    return about.facts(_session)
+
+
 def page_forecast(session, ctx):
     st.title("Forecast")
     scope_line(ctx)
@@ -1114,12 +1238,14 @@ BOARDS = {
 PAGES = {
     "": [
         ("Overview", page_overview, "explorer"),
+        ("What’s new", page_new, "new"),
         ("Compare", page_compare, "compare"),
         ("Company", page_company, "company"),
         ("Developments", page_developments, "developments"),
         ("Forecast", page_forecast, "forecast"),
         ("Ask", page_ask, "ask"),
         ("Report", page_brief, "brief"),
+        ("About", page_about, "about"),
     ],
     "Data": [
         ("Listed companies", page_listed, "listed"),
