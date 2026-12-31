@@ -9,6 +9,8 @@ from sqlalchemy.orm import Session
 
 from ..settings import get_settings
 
+ENOUGH = 2  # with fewer companies that have the main figure, a sector has nothing to compare
+
 
 @lru_cache(maxsize=1)
 def config() -> dict:
@@ -34,6 +36,15 @@ def family(code: str) -> str:
     return code.split(".")[0]
 
 
+def _with_headline(session: Session, code: str) -> int:
+    from ..metrics.registry import get_registry
+    from ..metrics.series import points
+    from .service import node, participants
+
+    profile = get_registry().profile(node(session, code).profile)
+    return len(points(session, profile.headline, [p.entity.id for p in participants(session, code)]))
+
+
 def overview(session: Session) -> list[dict]:
     """Every sector with its groups and how much is known about each."""
     from ..metrics.registry import get_registry
@@ -47,6 +58,9 @@ def overview(session: Session) -> list[dict]:
         members = participants(session, item["code"])
         profile = get_registry().profile(node(session, item["code"]).profile)
         figures = points(session, profile.headline, [p.entity.id for p in members])
+        groups = [c for c in groups_of(item) if c in nodes]
+        # The best group decides: ports have figures of their own even where the whole sector has few.
+        comparable = max([len(figures), *(_with_headline(session, c) for c in groups if c != item["code"])])
         out.append(
             {
                 "name": item["name"],
@@ -55,10 +69,10 @@ def overview(session: Session) -> list[dict]:
                 "verified": sum(p.status == "verified" for p in members),
                 "headline": profile.metrics[profile.headline].label,
                 "with_headline_figure": len(figures),
+                "comparable": comparable,
+                "limited": comparable < ENOUGH,
                 "groups": [
-                    {"code": c, "name": nodes[c]["name"], "participants": nodes[c]["participants"]}
-                    for c in groups_of(item)
-                    if c in nodes
+                    {"code": c, "name": nodes[c]["name"], "participants": nodes[c]["participants"]} for c in groups
                 ],
             }
         )

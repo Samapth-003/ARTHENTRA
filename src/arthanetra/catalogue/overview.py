@@ -94,7 +94,7 @@ def coverage(session: Session, code: str, as_of: date | None = None) -> dict:
     }
 
 
-def company(session: Session, entity_id: str) -> dict:
+def company(session: Session, entity_id: str, as_of=None) -> dict:
     entity = session.get(Entity, entity_id)
     if entity is None:
         raise KeyError(f"unknown company {entity_id!r}")
@@ -131,7 +131,10 @@ def company(session: Session, entity_id: str) -> dict:
         .where(Observation.entity_id == entity_id, Observation.geography == "All India")
         .distinct()
     ):
-        latest = max(points(session, key, [entity_id])[entity_id].values(), key=lambda p: p.period_end)
+        known = points(session, key, [entity_id], as_of=as_of).get(entity_id)
+        if not known:
+            continue
+        latest = max(known.values(), key=lambda p: p.period_end)
         label, _ = labels.get(key, (key.replace("_", " "), ""))
         metrics.append(
             {

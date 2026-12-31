@@ -9,6 +9,8 @@ from textwrap import wrap
 
 import plotly.graph_objects as go
 
+from .text import scale_of
+
 INK, GOLD, SLATE, MUTED, GRID = "#d9dee6", "#c8a24a", "#66779a", "#98a2b3", "#2a3240"
 SURFACE = "#12161d"
 # Validated for colour-blind separation in this order, on the dark surface.
@@ -39,8 +41,16 @@ def _layout(fig: go.Figure, height: int, **extra) -> go.Figure:
     return fig
 
 
-def bars(rows: list[dict], unit: str, field: str = "value") -> go.Figure:
-    """One measure, one hue, value at the tip."""
+def _scaled(fig: go.Figure, values: list[float], unit: str) -> tuple[int, str]:
+    """Counts are drawn in crore or lakh, never in millions, and the axis says so."""
+    size, name = scale_of(max((abs(v) for v in values), default=0), unit)
+    title = f"{name} {unit}".strip()
+    fig.update_yaxes(title_text=title or None, title_font_color=MUTED, tickformat=",", exponentformat="none")
+    return size, name
+
+
+def bars(rows: list[dict], unit: str, field: str = "value", highlight: str | None = None) -> go.Figure:
+    """One measure, one hue, value at the tip. ``highlight`` lets one company stand out."""
     rows = [r for r in rows if r.get(field) is not None][::-1]
     values = [float(Decimal(r[field])) for r in rows]
     texts = [_short(v, unit) for v in values]
@@ -49,7 +59,9 @@ def bars(rows: list[dict], unit: str, field: str = "value") -> go.Figure:
             x=values,
             y=[_label(r["name"]) for r in rows],
             orientation="h",
-            marker=dict(color=GOLD, cornerradius=4),
+            marker=dict(
+                color=[GOLD if highlight in (None, r.get("entity_id")) else SLATE for r in rows], cornerradius=4
+            ),
             width=min(0.62, 0.08 * len(rows) + 0.3),
             text=texts,
             textposition="outside",
@@ -121,6 +133,7 @@ def history(
 ) -> go.Figure:
     """One line per company. The line is cut where the definition changed."""
     fig = go.Figure()
+    size, name = _scaled(fig, [v for known in series.values() for v in known.values()], unit)
     for entity_id, points in series.items():
         colour, dash = palette[entity_id]
         xs, ys = [], []
@@ -129,7 +142,7 @@ def history(
                 xs.append(None)
                 ys.append(None)
             xs.append(period)
-            ys.append(points[period])
+            ys.append(points[period] / size)
         fig.add_scatter(
             x=xs,
             y=ys,
@@ -138,28 +151,62 @@ def history(
             line=dict(color=colour, width=2, dash=dash),
             marker_size=8,
             connectgaps=False,
-            hovertemplate="%{y:,.2f}<extra>" + names[entity_id] + "</extra>",
+            hovertemplate="%{y:,.2f}" + f" {name}".rstrip() + "<extra>" + names[entity_id] + "</extra>",
         )
     for day in sorted({b for e, known in series.items() for b in (breaks or {}).get(e, []) if min(known) < b}):
         fig.add_vline(x=day.isoformat(), line=dict(color=MUTED, width=1.5, dash="dash"))
     days = sorted({d for known in series.values() for d in known})
     if len(days) < 6:
         fig.update_xaxes(tickvals=days, ticktext=[f"{d:%b %Y}" for d in days])
-    fig.update_yaxes(title_text=unit or None, title_font_color=MUTED, rangemode="normal")
     return _layout(fig, 420, hovermode="x unified")
 
 
-def forecast(past: dict[date, float], items: list[dict], name: str, unit: str, months: int = 36) -> go.Figure:
+def record(points: dict[date, float], unit: str, labels: dict[date, str], breaks: list[date]) -> go.Figure:
+    """One company, one measure. Bars for a short record, a line for a long one."""
+    fig = go.Figure()
+    days = sorted(points)
+    size, name = _scaled(fig, list(points.values()), unit)
+    ending = f" {name}".rstrip()
+    hover = "%{text}: %{y:,.2f}" + ending + "<extra></extra>"
+    if len(days) <= 12:
+        fig.add_bar(
+            x=[labels[d] for d in days],
+            y=[points[d] / size for d in days],
+            text=[labels[d] for d in days],
+            textposition="none",
+            marker=dict(color=GOLD, cornerradius=4),
+            width=0.6 if len(days) > 3 else 0.35,
+            hovertemplate=hover,
+        )
+        fig.update_xaxes(type="category")
+    else:
+        xs, ys, texts = [], [], []
+        for d in days:
+            if any(xs and xs[-1] and xs[-1] < b <= d for b in breaks):
+                xs, ys, texts = [*xs, None], [*ys, None], [*texts, ""]
+            xs, ys, texts = [*xs, d], [*ys, points[d] / size], [*texts, labels[d]]
+        line = dict(color=GOLD, width=2)
+        fig.add_scatter(x=xs, y=ys, text=texts, mode="lines", line=line, hovertemplate=hover)
+        for b in breaks:
+            if days[0] < b <= days[-1]:
+                fig.add_vline(x=b.isoformat(), line=dict(color=MUTED, width=1.5, dash="dash"))
+    return _layout(fig, 300, showlegend=False)
+
+
+def forecast(past: dict[date, float], items: list[dict], unit: str, months: int = 36) -> go.Figure:
     """History, point forecasts with their range, and nothing joined that was not published."""
     periods = sorted(past)[-months:]
     fig = go.Figure()
+    size, name = _scaled(fig, [past[p] for p in periods], unit)
+    ending = f" {name}".rstrip()
+    items = [f | {k: f[k] / size if f[k] is not None else None for k in ("point", "low", "high")} for f in items]
     fig.add_scatter(
         x=periods,
-        y=[past[p] for p in periods],
+        y=[past[p] / size for p in periods],
         name="Published",
         mode="lines",
         line=dict(color=SERIES[0], width=2),
-        hovertemplate="%{x|%b %Y}: %{y:,.0f}<extra>Published</extra>",
+        hovertemplate="%{x|%b %Y}: %{y:,.2f}" + ending + "<extra>Published</extra>",
     )
     banded = all(f["low"] is not None for f in items)
     error = (
@@ -182,9 +229,8 @@ def forecast(past: dict[date, float], items: list[dict], name: str, unit: str, m
         error_y=error,
         name="Forecast with 80% range" if banded else "Forecast",
         marker=dict(color=GOLD, size=11, symbol="diamond", line=dict(color=SURFACE, width=2)),
-        hovertemplate="%{x|%b %Y}: %{y:,.0f}<extra>Forecast</extra>",
+        hovertemplate="%{x|%b %Y}: %{y:,.2f}" + ending + "<extra>Forecast</extra>",
     )
-    fig.update_yaxes(title_text=unit, title_font_color=MUTED)
     return _layout(fig, 380)
 
 

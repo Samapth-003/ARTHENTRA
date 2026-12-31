@@ -126,7 +126,7 @@ Final held-out block: Oct 2025 to Nov 2026.
 
 ### Withheld
 
-- Bharti Airtel: The definition changed in Dec 2025, leaving 12 comparable months. 36 are needed. TRAI states that Bharti Airtel started including its M2M connections from December 2025. The reported base rose by 68.5 million in one month because of this change.
+- Bharti Airtel: The definition changed in Dec 2025, leaving 12 comparable months. 36 are needed. TRAI states that Bharti Airtel started including its M2M connections from December 2025. The reported base rose by 6.85 crore in one month because of this change.
 - Reliance Communications: Stopped reporting: the last figure is for Sep 2026.
 - Tata Teleservices: Stopped reporting: the last figure is for Jun 2019.
 - Mahanagar Telephone Nigam Limited, 1 ahead: Past ranges were unreliable: they held the actual figure only 10% of the time in the final block, against an aim of 80%.

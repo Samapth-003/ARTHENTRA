@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arthanetra-research-ai"
-version = "1.5.0"
+version = "1.6.0"
 description = "Sector-wise Indian industry research with dated evidence and validated operational forecasts"
 readme = "README.md"
 requires-python = ">=3.11"

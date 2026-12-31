@@ -30,6 +30,8 @@ edition leaves out `data/private`, see the [README](../README.md).
 | Results of 91 large companies from their exchange filings, with a link and page for each | Loaded from the figures that the separate Arthanetra app read from the filings. Not re-read from each PDF here |
 | Operator revenue from 44 TRAI quarterly reports. A row counts only if its printed change matches its amounts | Tests |
 | “What’s new” page: releases and headlines by the day they were published, for all sectors or one group | Tests, and browser on desktop and phone widths |
+| Home page, company pages with charts, rank, news and forecast, and suggested questions for each sector | Tests, and browser on desktop and phone widths. Every suggested question is tried before it is shown |
+| Tables turn into cards on a phone. Counts read in crore and lakh; downloads and Ask keep exact figures | Tests, and browser on a phone width |
 | “About” page: its counts, sources and forecast results are read from the database | Tests and browser |
 | Daily collection of new data | Newest TRAI, revenue and ports releases were removed and collected again with the same result |
 | First start: about 12 seconds for the public edition and 35 to 40 for the full one (30 and 65 before the checks were saved) | Timed |
